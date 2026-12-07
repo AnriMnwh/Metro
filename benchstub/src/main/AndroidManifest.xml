@@ -1,0 +1,1227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated: 110 launcher aliases (22 names x 5) in ten icon colours. No code: every alias opens a blank
+     framework Activity. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:hasCode="false"
+        android:icon="@mipmap/ic_stub_0"
+        android:label="Metro bench stub"
+        android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+
+        <activity
+            android:name="android.app.Activity"
+            android:exported="false" />
+
+        <activity-alias
+            android:name=".Stub001"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_0"
+            android:label="Aurora 1"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub002"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_1"
+            android:label="Basalt 1"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub003"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_2"
+            android:label="Cinder 1"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub004"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_3"
+            android:label="Delta 1"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub005"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_4"
+            android:label="Ember 1"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub006"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_5"
+            android:label="Fjord 1"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub007"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_6"
+            android:label="Glacier 1"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub008"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_7"
+            android:label="Harbor 1"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub009"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_8"
+            android:label="Ion 1"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub010"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_9"
+            android:label="Jade 1"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub011"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_0"
+            android:label="Kestrel 1"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub012"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_1"
+            android:label="Lumen 1"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub013"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_2"
+            android:label="Meridian 1"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub014"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_3"
+            android:label="Nova 1"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub015"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_4"
+            android:label="Onyx 1"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub016"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_5"
+            android:label="Prism 1"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub017"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_6"
+            android:label="Quasar 1"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub018"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_7"
+            android:label="Rift 1"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub019"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_8"
+            android:label="Summit 1"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub020"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_9"
+            android:label="Tundra 1"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub021"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_0"
+            android:label="Umbra 1"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub022"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_1"
+            android:label="Vector 1"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub023"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_2"
+            android:label="Aurora 2"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub024"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_3"
+            android:label="Basalt 2"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub025"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_4"
+            android:label="Cinder 2"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub026"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_5"
+            android:label="Delta 2"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub027"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_6"
+            android:label="Ember 2"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub028"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_7"
+            android:label="Fjord 2"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub029"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_8"
+            android:label="Glacier 2"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub030"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_9"
+            android:label="Harbor 2"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub031"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_0"
+            android:label="Ion 2"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub032"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_1"
+            android:label="Jade 2"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub033"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_2"
+            android:label="Kestrel 2"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub034"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_3"
+            android:label="Lumen 2"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub035"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_4"
+            android:label="Meridian 2"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub036"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_5"
+            android:label="Nova 2"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub037"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_6"
+            android:label="Onyx 2"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub038"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_7"
+            android:label="Prism 2"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub039"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_8"
+            android:label="Quasar 2"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub040"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_9"
+            android:label="Rift 2"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub041"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_0"
+            android:label="Summit 2"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub042"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_1"
+            android:label="Tundra 2"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub043"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_2"
+            android:label="Umbra 2"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub044"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_3"
+            android:label="Vector 2"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub045"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_4"
+            android:label="Aurora 3"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub046"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_5"
+            android:label="Basalt 3"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub047"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_6"
+            android:label="Cinder 3"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub048"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_7"
+            android:label="Delta 3"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub049"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_8"
+            android:label="Ember 3"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub050"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_9"
+            android:label="Fjord 3"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub051"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_0"
+            android:label="Glacier 3"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub052"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_1"
+            android:label="Harbor 3"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub053"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_2"
+            android:label="Ion 3"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub054"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_3"
+            android:label="Jade 3"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub055"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_4"
+            android:label="Kestrel 3"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub056"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_5"
+            android:label="Lumen 3"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub057"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_6"
+            android:label="Meridian 3"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub058"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_7"
+            android:label="Nova 3"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub059"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_8"
+            android:label="Onyx 3"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub060"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_9"
+            android:label="Prism 3"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub061"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_0"
+            android:label="Quasar 3"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub062"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_1"
+            android:label="Rift 3"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub063"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_2"
+            android:label="Summit 3"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub064"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_3"
+            android:label="Tundra 3"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub065"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_4"
+            android:label="Umbra 3"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub066"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_5"
+            android:label="Vector 3"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub067"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_6"
+            android:label="Aurora 4"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub068"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_7"
+            android:label="Basalt 4"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub069"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_8"
+            android:label="Cinder 4"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub070"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_9"
+            android:label="Delta 4"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub071"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_0"
+            android:label="Ember 4"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub072"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_1"
+            android:label="Fjord 4"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub073"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_2"
+            android:label="Glacier 4"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub074"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_3"
+            android:label="Harbor 4"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub075"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_4"
+            android:label="Ion 4"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub076"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_5"
+            android:label="Jade 4"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub077"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_6"
+            android:label="Kestrel 4"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub078"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_7"
+            android:label="Lumen 4"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub079"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_8"
+            android:label="Meridian 4"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub080"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_9"
+            android:label="Nova 4"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub081"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_0"
+            android:label="Onyx 4"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub082"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_1"
+            android:label="Prism 4"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub083"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_2"
+            android:label="Quasar 4"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub084"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_3"
+            android:label="Rift 4"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub085"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_4"
+            android:label="Summit 4"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub086"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_5"
+            android:label="Tundra 4"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub087"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_6"
+            android:label="Umbra 4"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub088"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_7"
+            android:label="Vector 4"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub089"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_8"
+            android:label="Aurora 5"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub090"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_9"
+            android:label="Basalt 5"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub091"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_0"
+            android:label="Cinder 5"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub092"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_1"
+            android:label="Delta 5"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub093"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_2"
+            android:label="Ember 5"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub094"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_3"
+            android:label="Fjord 5"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub095"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_4"
+            android:label="Glacier 5"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub096"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_5"
+            android:label="Harbor 5"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub097"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_6"
+            android:label="Ion 5"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub098"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_7"
+            android:label="Jade 5"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub099"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_8"
+            android:label="Kestrel 5"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub100"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_9"
+            android:label="Lumen 5"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub101"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_0"
+            android:label="Meridian 5"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub102"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_1"
+            android:label="Nova 5"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub103"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_2"
+            android:label="Onyx 5"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub104"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_3"
+            android:label="Prism 5"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub105"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_4"
+            android:label="Quasar 5"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub106"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_5"
+            android:label="Rift 5"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub107"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_6"
+            android:label="Summit 5"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub108"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_7"
+            android:label="Tundra 5"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub109"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_8"
+            android:label="Umbra 5"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".Stub110"
+            android:exported="true"
+            android:icon="@mipmap/ic_stub_9"
+            android:label="Vector 5"
+            android:targetActivity="android.app.Activity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+    </application>
+</manifest>

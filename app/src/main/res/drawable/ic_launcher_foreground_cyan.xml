@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Split-Hinge Live Grid" (Metro Cyan): unified Metro Phone Start + Console Dashboard icon inside the 66 dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Structural neutral tiles (top-left Start pair + bottom-right Console bar) -->
+    <path
+        android:fillColor="#FF47474B"
+        android:pathData="M31.85,32.4h7.9v7.9h-7.9z M41.95,32.4h7.9v7.9h-7.9z M53.25,66.8h21.8v8.8h-21.8z" />
+    <!-- Left-middle Phone Start Live Tile (Tier-2 accent) -->
+    <path
+        android:fillColor="#FF0E70A3"
+        android:pathData="M31.85,42.5h18v16.9h-18z" />
+    <!-- Left-bottom Phone Start Live Tile (Tier-3 deep accent) -->
+    <path
+        android:fillColor="#FF0B5077"
+        android:pathData="M31.85,61.6h18v14h-18z" />
+    <!-- Right focused Console Hero tile (Tier-1 pure accent) -->
+    <path
+        android:fillColor="#FF1495D6"
+        android:pathData="M56.65,35.8h15v25.4h-15z" />
+    <!-- Optically centered hero launch chevron (WCAG 2.1 non-text >= 3.3:1) -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M63.02,43.5L68.02,48.5L63.02,53.5L61.5,51.98L64.98,48.5L61.5,45.02Z" />
+    <!-- Sole pure-white Metro focus frame around the right hero pane -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M53.25,32.4h21.8v32.2h-21.8z M54.95,34.1h18.4v28.8h-18.4z" />
+</vector>

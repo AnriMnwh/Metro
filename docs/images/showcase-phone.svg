@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640">
+  <defs>
+    <linearGradient id="studioBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#09090C"/>
+      <stop offset="100%" stop-color="#0D131A"/>
+    </linearGradient>
+    <linearGradient id="photoGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E3A5F"/>
+      <stop offset="55%" stop-color="#E07A5F"/>
+      <stop offset="100%" stop-color="#1B263B"/>
+    </linearGradient>
+    <linearGradient id="musicGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3B1D74"/>
+      <stop offset="100%" stop-color="#1BA1E2"/>
+    </linearGradient>
+    <linearGradient id="weatherGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1BA1E2"/>
+      <stop offset="100%" stop-color="#0050EF"/>
+    </linearGradient>
+    <clipPath id="cardBg"><rect width="1200" height="640" rx="16"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#cardBg)">
+    <rect width="1200" height="640" fill="url(#studioBg)"/>
+
+    <!-- Header captions -->
+    <text x="235" y="42" text-anchor="middle" fill="#A1A1AA" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="600" letter-spacing="1.8">PHONE START (PORTRAIT)</text>
+    <text x="805" y="42" text-anchor="middle" fill="#A1A1AA" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="600" letter-spacing="1.8">FOLDABLE START (UNFOLDED DUAL-PANE)</text>
+
+    <!-- ==================== LEFT: SMARTPHONE ==================== -->
+    <g transform="translate(95, 62)">
+      <!-- Phone shell -->
+      <rect x="0" y="0" width="280" height="548" rx="30" fill="#16161B" stroke="#32323A" stroke-width="2"/>
+      <!-- AMOLED Screen -->
+      <rect x="10" y="10" width="260" height="528" rx="22" fill="#000000"/>
+      <!-- Punch-hole camera & Status Bar -->
+      <circle cx="140" cy="24" r="4" fill="#18181D"/>
+      <text x="24" y="28" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="10" font-weight="600">11:45</text>
+      <text x="252" y="28" text-anchor="end" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="10">5G  92%</text>
+
+      <!-- 4-column Metro Tile Grid (inner width = 236, x=22..258, gap=6) -->
+      <g transform="translate(22, 42)">
+        <!-- Row 1: 2x2 Phone + 2x2 Messages -->
+        <rect x="0" y="0" width="115" height="106" fill="#1BA1E2"/>
+        <path d="M50,36 L58,36 L60,46 L54,50 C57,56 62,61 68,64 L72,58 L82,60 L82,68 C82,70 80,72 78,72 C60,72 46,58 46,40 C46,38 48,36 50,36 Z" fill="#FFFFFF"/>
+        <text x="10" y="96" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="11">Phone</text>
+
+        <rect x="121" y="0" width="115" height="106" fill="#1BA1E2"/>
+        <rect x="158" y="34" width="38" height="26" rx="2" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+        <polyline points="158,36 177,50 196,36" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+        <text x="224" y="24" text-anchor="end" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="14" font-weight="600">3</text>
+        <text x="131" y="96" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="11">Messages</text>
+
+        <!-- Row 2: 4x2 Wide Weather Live Tile -->
+        <rect x="0" y="112" width="236" height="104" fill="url(#weatherGrad)"/>
+        <circle cx="196" cy="144" r="14" fill="#FFFFFF" fill-opacity="0.9"/>
+        <rect x="172" y="150" width="38" height="14" rx="7" fill="#FFFFFF"/>
+        <text x="14" y="164" fill="#FFFFFF" font-family="'Segoe UI Light','Segoe UI',Arial,sans-serif" font-size="44" font-weight="300">72°</text>
+        <text x="14" y="184" fill="#FFFFFF" fill-opacity="0.9" font-family="'Segoe UI',Arial,sans-serif" font-size="12">Partly Cloudy  ·  H 76°  L 61°</text>
+        <text x="14" y="206" fill="#FFFFFF" fill-opacity="0.8" font-family="'Segoe UI',Arial,sans-serif" font-size="10">Weather</text>
+
+        <!-- Row 3: 4x2 Wide Music Live Tile -->
+        <rect x="0" y="222" width="236" height="96" fill="url(#musicGrad)"/>
+        <text x="12" y="252" fill="#FFFFFF" fill-opacity="0.2" font-family="'Segoe UI Light',Arial,sans-serif" font-size="28" font-weight="300">neon echo</text>
+        <text x="14" y="278" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="14" font-weight="600">Midnight Drive</text>
+        <text x="14" y="294" fill="#FFFFFF" fill-opacity="0.82" font-family="'Segoe UI',Arial,sans-serif" font-size="11">Neon Echo · Now Playing</text>
+        <polygon points="204,264 204,284 220,274" fill="#FFFFFF"/>
+
+        <!-- Row 4: 2x2 Photos + 4 small 1x1 tiles -->
+        <rect x="0" y="324" width="115" height="106" fill="url(#photoGrad)"/>
+        <polygon points="0,430 44,376 82,412 102,388 115,430" fill="#0F172A" fill-opacity="0.72"/>
+        <circle cx="88" cy="348" r="10" fill="#FDE68A" fill-opacity="0.9"/>
+        <text x="10" y="420" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="11">Photos</text>
+
+        <rect x="121" y="324" width="54" height="50" fill="#00ABA9"/>
+        <circle cx="148" cy="349" r="9" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+        <rect x="181" y="324" width="55" height="50" fill="#0050EF"/>
+        <text x="208" y="354" text-anchor="middle" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="11" font-weight="600">MON 7</text>
+
+        <rect x="121" y="380" width="54" height="50" fill="#008A00"/>
+        <polygon points="142,396 156,405 142,414" fill="#FFFFFF"/>
+        <rect x="181" y="380" width="55" height="50" fill="#1F1F26"/>
+        <circle cx="208" cy="405" r="9" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="4 3"/>
+
+        <!-- Bottom All Apps arrow -->
+        <g transform="translate(0, 444)">
+          <circle cx="222" cy="14" r="13" fill="none" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="1.5"/>
+          <path d="M217,14 L227,14 M223,10 L227,14 L223,18" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+          <text x="198" y="18" text-anchor="end" fill="#FFFFFF" fill-opacity="0.82" font-family="'Segoe UI',Arial,sans-serif" font-size="11">All apps</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- ==================== RIGHT: UNFOLDED FOLDABLE ==================== -->
+    <g transform="translate(470, 62)">
+      <!-- Foldable shell -->
+      <rect x="0" y="0" width="635" height="548" rx="28" fill="#16161B" stroke="#32323A" stroke-width="2"/>
+      <!-- Inner AMOLED Screen -->
+      <rect x="10" y="10" width="615" height="528" rx="20" fill="#000000"/>
+      <!-- Subtle center hinge hairline -->
+      <line x1="317" y1="10" x2="317" y2="538" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+      <!-- Status bar -->
+      <text x="28" y="28" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="10" font-weight="600">11:45</text>
+      <text x="606" y="28" text-anchor="end" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="10">Wi-Fi  5G  92%</text>
+
+      <!-- Left Half: Start Tile Grid -->
+      <g transform="translate(26, 44)">
+        <text x="0" y="12" fill="#A1A1AA" font-family="'Segoe UI',Arial,sans-serif" font-size="10" font-weight="600" letter-spacing="1.4">START</text>
+        <!-- Row 1 -->
+        <rect x="0" y="22" width="134" height="106" fill="#1BA1E2"/>
+        <text x="12" y="68" fill="#FFFFFF" font-family="'Segoe UI Light',Arial,sans-serif" font-size="38" font-weight="300">72°</text>
+        <text x="12" y="88" fill="#FFFFFF" fill-opacity="0.88" font-family="'Segoe UI',Arial,sans-serif" font-size="11">Partly Cloudy</text>
+        <text x="12" y="118" fill="#FFFFFF" fill-opacity="0.78" font-family="'Segoe UI',Arial,sans-serif" font-size="10">Weather</text>
+
+        <rect x="140" y="22" width="134" height="106" fill="#0050EF"/>
+        <text x="152" y="64" fill="#FFFFFF" font-family="'Segoe UI Light',Arial,sans-serif" font-size="34" font-weight="300">7</text>
+        <text x="152" y="84" fill="#FFFFFF" fill-opacity="0.88" font-family="'Segoe UI',Arial,sans-serif" font-size="11">Design Sync 2:00 PM</text>
+        <text x="152" y="118" fill="#FFFFFF" fill-opacity="0.78" font-family="'Segoe UI',Arial,sans-serif" font-size="10">Calendar</text>
+
+        <!-- Row 2: Wide Photos -->
+        <rect x="0" y="134" width="274" height="114" fill="url(#photoGrad)"/>
+        <polygon points="0,248 92,184 166,226 218,194 274,248" fill="#0F172A" fill-opacity="0.74"/>
+        <circle cx="222" cy="162" r="14" fill="#FDE68A" fill-opacity="0.9"/>
+        <text x="12" y="236" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="11">Photos</text>
+
+        <!-- Row 3: Live Folder + Handheld Switch + Small Tiles -->
+        <rect x="0" y="254" width="134" height="106" fill="#17171D" stroke="#2D2D36" stroke-width="1"/>
+        <rect x="12" y="266" width="24" height="24" fill="#1BA1E2"/>
+        <rect x="42" y="266" width="24" height="24" fill="#00ABA9"/>
+        <rect x="72" y="266" width="24" height="24" fill="#6A00FF"/>
+        <rect x="12" y="296" width="24" height="24" fill="#008A00"/>
+        <text x="12" y="348" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="11">Media Folder</text>
+
+        <rect x="140" y="254" width="134" height="106" fill="#0E70A3"/>
+        <rect x="184" y="282" width="46" height="28" rx="6" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+        <circle cx="198" cy="296" r="3" fill="#FFFFFF"/>
+        <circle cx="216" cy="296" r="3" fill="#FFFFFF"/>
+        <text x="152" y="348" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="11">Handheld Mode</text>
+
+        <!-- Row 4: Quick Tiles -->
+        <rect x="0" y="366" width="64" height="64" fill="#1BA1E2"/>
+        <text x="8" y="422" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="9">Phone</text>
+        <rect x="70" y="366" width="64" height="64" fill="#1BA1E2"/>
+        <text x="78" y="422" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="9">Mail</text>
+        <rect x="140" y="366" width="64" height="64" fill="#00ABA9"/>
+        <text x="148" y="422" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="9">Browser</text>
+        <rect x="210" y="366" width="64" height="64" fill="#202028"/>
+        <text x="218" y="422" fill="#E4E4E7" font-family="'Segoe UI',Arial,sans-serif" font-size="9">Settings</text>
+      </g>
+
+      <!-- Right Half: Today Sidebar (Glance / Music / Inbox) -->
+      <g transform="translate(340, 44)">
+        <text x="0" y="26" fill="#FFFFFF" font-family="'Segoe UI Light','Segoe UI',Arial,sans-serif" font-size="28" font-weight="300">glance</text>
+        <text x="92" y="26" fill="#52525B" font-family="'Segoe UI Light','Segoe UI',Arial,sans-serif" font-size="28" font-weight="300">music</text>
+        <text x="176" y="26" fill="#52525B" font-family="'Segoe UI Light','Segoe UI',Arial,sans-serif" font-size="28" font-weight="300">inbox</text>
+
+        <!-- Briefing Card -->
+        <rect x="0" y="44" width="268" height="106" fill="#141419" stroke="#24242D" stroke-width="1"/>
+        <text x="14" y="66" fill="#1BA1E2" font-family="'Segoe UI',Arial,sans-serif" font-size="10" font-weight="600" letter-spacing="1.2">DAILY BRIEFING</text>
+        <text x="14" y="88" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="600">Clear afternoon ahead</text>
+        <text x="14" y="108" fill="#A1A1AA" font-family="'Segoe UI',Arial,sans-serif" font-size="11">72° · Next event at 2:00 PM</text>
+        <text x="14" y="132" fill="#71717A" font-family="'Segoe UI',Arial,sans-serif" font-size="10">On-device · Private · Optional</text>
+
+        <!-- Now Playing Card -->
+        <rect x="0" y="162" width="268" height="104" fill="url(#musicGrad)"/>
+        <text x="14" y="186" fill="#FFFFFF" fill-opacity="0.72" font-family="'Segoe UI',Arial,sans-serif" font-size="10" font-weight="600" letter-spacing="1.2">NOW PLAYING</text>
+        <text x="14" y="212" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="16" font-weight="600">Midnight Drive</text>
+        <text x="14" y="230" fill="#FFFFFF" fill-opacity="0.82" font-family="'Segoe UI',Arial,sans-serif" font-size="12">Neon Echo</text>
+        <rect x="14" y="246" width="240" height="3" fill="#FFFFFF" fill-opacity="0.28"/>
+        <rect x="14" y="246" width="142" height="3" fill="#FFFFFF"/>
+
+        <!-- Next Up / Notifications -->
+        <text x="0" y="294" fill="#A1A1AA" font-family="'Segoe UI',Arial,sans-serif" font-size="10" font-weight="600" letter-spacing="1.4">INBOX &amp; SHUTTERS</text>
+        <rect x="0" y="306" width="268" height="58" fill="#141419" stroke="#24242D" stroke-width="1"/>
+        <rect x="0" y="306" width="4" height="58" fill="#1BA1E2"/>
+        <text x="16" y="328" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="600">Team Chat</text>
+        <text x="16" y="346" fill="#A1A1AA" font-family="'Segoe UI',Arial,sans-serif" font-size="11">Ready for the public launch!</text>
+
+        <rect x="0" y="372" width="268" height="58" fill="#141419" stroke="#24242D" stroke-width="1"/>
+        <rect x="0" y="372" width="4" height="58" fill="#00ABA9"/>
+        <text x="16" y="394" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="600">Calendar</text>
+        <text x="16" y="412" fill="#A1A1AA" font-family="'Segoe UI',Arial,sans-serif" font-size="11">Design Sync starts in 2 hours</text>
+      </g>
+    </g>
+
+    <rect x="0.75" y="0.75" width="1198.5" height="638.5" rx="15.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1.5"/>
+  </g>
+</svg>

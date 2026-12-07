@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620">
+  <defs>
+    <linearGradient id="hhStudio" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#09090C"/>
+      <stop offset="100%" stop-color="#0B131C"/>
+    </linearGradient>
+    <linearGradient id="heroArt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="48%" stop-color="#6D28D9"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="heroScrim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.78"/>
+    </linearGradient>
+    <linearGradient id="musicTile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0E70A3"/>
+      <stop offset="100%" stop-color="#1BA1E2"/>
+    </linearGradient>
+    <clipPath id="hhClip"><rect width="1200" height="620" rx="16"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#hhClip)">
+    <rect width="1200" height="620" fill="url(#hhStudio)"/>
+    <text x="600" y="42" text-anchor="middle" fill="#A1A1AA" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="600" letter-spacing="1.8">HANDHELD DASHBOARD (16:9 CONTROLLER-FIRST)</text>
+
+    <!-- Handheld Console Body -->
+    <g transform="translate(56, 68)">
+      <!-- Left & Right Grips + Center Chassis -->
+      <rect x="0" y="0" width="1088" height="494" rx="76" fill="#17171D" stroke="#30303A" stroke-width="2.5"/>
+      <!-- Subtle inner bevel -->
+      <rect x="14" y="14" width="1060" height="466" rx="64" fill="#121217"/>
+
+      <!-- Left Controls: Stick + D-pad -->
+      <g transform="translate(64, 145)">
+        <!-- Left Analog Stick -->
+        <circle cx="0" cy="0" r="28" fill="#1E1E26" stroke="#383844" stroke-width="2"/>
+        <circle cx="0" cy="0" r="19" fill="#25252E"/>
+        <!-- D-Pad -->
+        <g transform="translate(0, 108)">
+          <rect x="-10" y="-28" width="20" height="56" rx="3" fill="#23232C" stroke="#3A3A46" stroke-width="1.5"/>
+          <rect x="-28" y="-10" width="56" height="20" rx="3" fill="#23232C" stroke="#3A3A46" stroke-width="1.5"/>
+          <circle cx="0" cy="0" r="5" fill="#18181F"/>
+        </g>
+        <!-- Select pill -->
+        <rect x="16" y="182" width="18" height="7" rx="3.5" fill="#2E2E38"/>
+      </g>
+
+      <!-- Right Controls: ABXY + Right Stick -->
+      <g transform="translate(1024, 145)">
+        <!-- ABXY -->
+        <circle cx="0" cy="-24" r="12" fill="#23232C" stroke="#3A3A46" stroke-width="1.5"/>
+        <text x="0" y="-20" text-anchor="middle" fill="#A1A1AA" font-family="'Segoe UI',Arial,sans-serif" font-size="10" font-weight="600">Y</text>
+        <circle cx="0" cy="24" r="12" fill="#23232C" stroke="#3A3A46" stroke-width="1.5"/>
+        <text x="0" y="28" text-anchor="middle" fill="#A1A1AA" font-family="'Segoe UI',Arial,sans-serif" font-size="10" font-weight="600">A</text>
+        <circle cx="-24" cy="0" r="12" fill="#23232C" stroke="#3A3A46" stroke-width="1.5"/>
+        <text x="-24" y="4" text-anchor="middle" fill="#A1A1AA" font-family="'Segoe UI',Arial,sans-serif" font-size="10" font-weight="600">X</text>
+        <circle cx="24" cy="0" r="12" fill="#23232C" stroke="#3A3A46" stroke-width="1.5"/>
+        <text x="24" y="4" text-anchor="middle" fill="#A1A1AA" font-family="'Segoe UI',Arial,sans-serif" font-size="10" font-weight="600">B</text>
+        <!-- Right Analog Stick -->
+        <circle cx="0" cy="112" r="28" fill="#1E1E26" stroke="#383844" stroke-width="2"/>
+        <circle cx="0" cy="112" r="19" fill="#25252E"/>
+        <!-- Start pill -->
+        <rect x="-34" y="182" width="18" height="7" rx="3.5" fill="#2E2E38"/>
+      </g>
+
+      <!-- 16:9 Screen Viewport (820x462) -->
+      <g transform="translate(134, 16)">
+        <rect x="0" y="0" width="820" height="462" rx="10" fill="#000000" stroke="#22222A" stroke-width="1.5"/>
+
+        <!-- Top Chrome Bar -->
+        <g transform="translate(36, 20)">
+          <!-- Notification count tile -->
+          <rect x="0" y="0" width="28" height="28" fill="#1BA1E2"/>
+          <text x="14" y="19" text-anchor="middle" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="600">2</text>
+          <!-- Profile chip -->
+          <rect x="34" y="0" width="28" height="28" fill="#0E5A80"/>
+          <text x="48" y="19" text-anchor="middle" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="600">M</text>
+          <rect x="62" y="0" width="64" height="28" fill="#0A3F5B"/>
+          <text x="72" y="18" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="11" font-weight="600">◆ 420</text>
+          <!-- Top-right Mark -->
+          <g transform="translate(716, -4) scale(0.45)">
+            <path fill="#47474B" d="M31.85,32.4h7.9v7.9h-7.9z M41.95,32.4h7.9v7.9h-7.9z M53.25,66.8h21.8v8.8h-21.8z"/>
+            <path fill="#0E70A3" d="M31.85,42.5h18v16.9h-18z"/>
+            <path fill="#0B5077" d="M31.85,61.6h18v14h-18z"/>
+            <path fill="#1495D6" d="M56.65,35.8h15v25.4h-15z"/>
+            <path fill="#FFFFFF" fill-rule="evenodd" d="M53.25,32.4h21.8v32.2h-21.8z M54.95,34.1h18.4v28.8h-18.4z"/>
+          </g>
+        </g>
+
+        <!-- Pivot Tabs -->
+        <g transform="translate(36, 78)">
+          <text x="0" y="0" fill="#FFFFFF" font-family="'Segoe UI Light','Segoe UI',Arial,sans-serif" font-size="24" font-weight="300">Home</text>
+          <text x="84" y="0" fill="#52525B" font-family="'Segoe UI Light','Segoe UI',Arial,sans-serif" font-size="24" font-weight="300">Pins</text>
+          <text x="148" y="0" fill="#52525B" font-family="'Segoe UI Light','Segoe UI',Arial,sans-serif" font-size="24" font-weight="300">Activity</text>
+          <text x="242" y="0" fill="#52525B" font-family="'Segoe UI Light','Segoe UI',Arial,sans-serif" font-size="24" font-weight="300">What's on</text>
+          <text x="366" y="0" fill="#52525B" font-family="'Segoe UI Light','Segoe UI',Arial,sans-serif" font-size="24" font-weight="300">Store</text>
+        </g>
+
+        <!-- Main Home Grid -->
+        <g transform="translate(36, 102)">
+          <!-- Hero Tile (Focused with crisp white frame) -->
+          <rect x="0" y="0" width="356" height="196" fill="url(#heroArt)"/>
+          <!-- Stylized original sunset peaks -->
+          <circle cx="246" cy="68" r="34" fill="#F472B6" fill-opacity="0.88"/>
+          <polygon points="0,196 86,108 164,162 238,94 356,196" fill="#0F172A" fill-opacity="0.82"/>
+          <rect x="0" y="126" width="356" height="70" fill="url(#heroScrim)"/>
+          <text x="16" y="180" fill="#FFFFFF" font-family="'Segoe UI Light','Segoe UI',Arial,sans-serif" font-size="22" font-weight="300">Starlight Drift</text>
+          <!-- White focus border -->
+          <rect x="-2" y="-2" width="360" height="200" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+
+          <!-- Quick Settings & Games & Apps column -->
+          <rect x="364" y="0" width="94" height="94" fill="#1BA1E2"/>
+          <circle cx="411" cy="40" r="14" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+          <line x1="411" y1="40" x2="420" y2="33" stroke="#FFFFFF" stroke-width="2.2"/>
+          <text x="372" y="84" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="10">Quick settings</text>
+
+          <rect x="364" y="102" width="94" height="94" fill="#1BA1E2"/>
+          <rect x="398" y="128" width="11" height="11" fill="#FFFFFF"/>
+          <rect x="413" y="128" width="11" height="11" fill="#FFFFFF"/>
+          <rect x="398" y="143" width="11" height="11" fill="#FFFFFF"/>
+          <rect x="413" y="143" width="11" height="11" fill="#FFFFFF"/>
+          <text x="372" y="186" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="10">Games &amp; apps</text>
+
+          <!-- 5 Recents along bottom row -->
+          <g transform="translate(0, 204)">
+            <rect x="0" y="0" width="84" height="94" fill="#0E70A3"/>
+            <text x="8" y="84" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="10">Chrono</text>
+
+            <rect x="91" y="0" width="84" height="94" fill="#00ABA9"/>
+            <text x="99" y="84" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="10">Skyline</text>
+
+            <rect x="182" y="0" width="84" height="94" fill="#6A00FF"/>
+            <text x="190" y="84" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="10">Pulse</text>
+
+            <rect x="273" y="0" width="84" height="94" fill="#008A00"/>
+            <text x="281" y="84" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="10">Emulator</text>
+
+            <rect x="364" y="0" width="94" height="94" fill="#1E1E26"/>
+            <text x="372" y="84" fill="#E4E4E7" font-family="'Segoe UI',Arial,sans-serif" font-size="10">Browser</text>
+          </g>
+
+          <!-- LIVE Column on the right -->
+          <g transform="translate(486, 0)">
+            <text x="0" y="-8" fill="#A1A1AA" font-family="'Segoe UI',Arial,sans-serif" font-size="10" font-weight="600" letter-spacing="1.4">LIVE</text>
+            <!-- Wide Music Live Tile -->
+            <rect x="0" y="0" width="262" height="94" fill="url(#musicTile)"/>
+            <text x="12" y="34" fill="#FFFFFF" fill-opacity="0.22" font-family="'Segoe UI Light',Arial,sans-serif" font-size="26" font-weight="300">neon echo</text>
+            <text x="12" y="64" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="600">Midnight Drive</text>
+            <text x="12" y="80" fill="#FFFFFF" fill-opacity="0.82" font-family="'Segoe UI',Arial,sans-serif" font-size="10">▶ Music</text>
+
+            <!-- Weather + Clock/Gamepad -->
+            <rect x="0" y="102" width="127" height="94" fill="#1BA1E2"/>
+            <text x="12" y="148" fill="#FFFFFF" font-family="'Segoe UI Light',Arial,sans-serif" font-size="34" font-weight="300">72°</text>
+            <text x="12" y="166" fill="#FFFFFF" fill-opacity="0.88" font-family="'Segoe UI',Arial,sans-serif" font-size="10">Partly Cloudy</text>
+            <text x="12" y="186" fill="#FFFFFF" fill-opacity="0.78" font-family="'Segoe UI',Arial,sans-serif" font-size="10">Weather</text>
+
+            <rect x="135" y="102" width="127" height="94" fill="#0050EF"/>
+            <text x="147" y="142" fill="#FFFFFF" font-family="'Segoe UI Light',Arial,sans-serif" font-size="24" font-weight="300">11:45</text>
+            <text x="147" y="162" fill="#FFFFFF" fill-opacity="0.88" font-family="'Segoe UI',Arial,sans-serif" font-size="10">Gamepad 94%</text>
+            <text x="147" y="186" fill="#FFFFFF" fill-opacity="0.78" font-family="'Segoe UI',Arial,sans-serif" font-size="10">Mon, Dec 7</text>
+
+            <!-- Captures + Phone Start Switch -->
+            <rect x="0" y="204" width="127" height="94" fill="#1B263B"/>
+            <polygon points="0,298 44,254 88,280 127,246 127,298" fill="#0F172A" fill-opacity="0.75"/>
+            <text x="12" y="288" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="10">Captures (4)</text>
+
+            <rect x="135" y="204" width="127" height="94" fill="#1BA1E2"/>
+            <rect x="188" y="224" width="22" height="36" rx="3" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+            <circle cx="199" cy="254" r="1.5" fill="#FFFFFF"/>
+            <text x="147" y="288" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="10">Phone Start</text>
+          </g>
+        </g>
+
+        <!-- Bottom-right Battery & Clock -->
+        <g transform="translate(698, 430)">
+          <rect x="0" y="3" width="22" height="10" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+          <rect x="2" y="5" width="17" height="6" fill="#FFFFFF"/>
+          <rect x="22" y="6" width="2" height="4" fill="#FFFFFF"/>
+          <text x="30" y="12" fill="#A1A1AA" font-family="'Segoe UI',Arial,sans-serif" font-size="11">92%</text>
+          <text x="64" y="13" fill="#FFFFFF" font-family="'Segoe UI Light',Arial,sans-serif" font-size="16" font-weight="300">11:45</text>
+        </g>
+      </g>
+    </g>
+
+    <rect x="0.75" y="0.75" width="1198.5" height="618.5" rx="15.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1.5"/>
+  </g>
+</svg>

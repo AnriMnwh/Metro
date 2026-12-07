@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds only: lets the fake SteamGridDB server (scripts/dev/fake-sgdb.py, reached through
+     `adb reverse tcp:8765 tcp:8765`) be called over plain HTTP on 127.0.0.1. Release builds keep the platform
+     default (no cleartext at all), and Http itself admits http:// only to loopback and only when BuildConfig.DEBUG. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:networkSecurityConfig="@xml/network_security_config"
+        tools:ignore="UnusedAttribute">
+        <profileable android:shell="true" />
+    </application>
+</manifest>

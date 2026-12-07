@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Metro</string>
+    <string name="guide_service_label">Metro Quick settings over games</string>
+    <string name="guide_service_description">Hold your configured controller trigger during a game to open Metro\'s Quick settings on top of it, and optionally open Metro when a controller connects. The game still gets every button press, and the Home button is untouched. Metro reads nothing on your screen, and captures the screen only when you choose Screenshot in Quick settings.</string>
+</resources>

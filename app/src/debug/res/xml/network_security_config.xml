@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug only (docs/ONLINE.md): cleartext to 127.0.0.1 for scripts/dev/fake-sgdb.py over `adb reverse`.
+     Every other host keeps the default: https only, system CAs only. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">127.0.0.1</domain>
+    </domain-config>
+</network-security-config>

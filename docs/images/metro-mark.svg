@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
+  <rect width="108" height="108" rx="22" fill="#0B0B0D"/>
+  <!-- Structural neutral tiles (top-left Start pair + bottom-right Console bar) -->
+  <path fill="#47474B" d="M31.85,32.4h7.9v7.9h-7.9z M41.95,32.4h7.9v7.9h-7.9z M53.25,66.8h21.8v8.8h-21.8z"/>
+  <!-- Left-middle Phone Start Live Tile -->
+  <path fill="#0E70A3" d="M31.85,42.5h18v16.9h-18z"/>
+  <!-- Left-bottom Phone Start Live Tile -->
+  <path fill="#0B5077" d="M31.85,61.6h18v14h-18z"/>
+  <!-- Right focused Handheld Hero tile -->
+  <path fill="#1495D6" d="M56.65,35.8h15v25.4h-15z"/>
+  <!-- Hero launch chevron -->
+  <path fill="#FFFFFF" d="M63.02,43.5L68.02,48.5L63.02,53.5L61.5,51.98L64.98,48.5L61.5,45.02Z"/>
+  <!-- Crisp white focus frame around the right hero tile -->
+  <path fill="#FFFFFF" fill-rule="evenodd" d="M53.25,32.4h21.8v32.2h-21.8z M54.95,34.1h18.4v28.8h-18.4z"/>
+</svg>

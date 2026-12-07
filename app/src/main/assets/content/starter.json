@@ -1,0 +1,12 @@
+[
+  {"id": "izzy", "kind": "IZZY", "title": "IzzyOnDroid", "url": "https://apt.izzysoft.de/fdroid/repo", "on": true},
+  {"id": "fdroid", "kind": "FDROID", "title": "F-Droid", "url": "https://f-droid.org/repo", "on": true},
+  {"id": "itch-android", "kind": "ITCH", "title": "itch.io", "url": "https://itch.io/games/newest/platform-android.xml", "on": true},
+  {"id": "emu-updates", "kind": "EMU_UPDATES", "title": "Emulator updates", "url": "https://github.com/RJNY/Obtainium-Emulation-Pack", "on": true},
+  {"id": "retro-handhelds", "kind": "RSS", "title": "Retro Handhelds", "url": "https://retrohandhelds.gg/feed/", "on": true},
+  {"id": "retro-dodo", "kind": "RSS", "title": "Retro Dodo", "url": "https://retrododo.com/rss/", "on": true},
+  {"id": "libretro", "kind": "RSS", "title": "Libretro blog", "url": "https://www.libretro.com/index.php/feed/", "on": true},
+  {"id": "yt-retro-game-corps", "kind": "YOUTUBE", "title": "Retro Game Corps", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoZQiN0o7f36H7PaW4fVhFw", "on": true},
+  {"id": "yt-taki-udon", "kind": "YOUTUBE", "title": "Taki Udon", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCKF5151a6yAooOILrYTvfJg", "on": true},
+  {"id": "yt-eta-prime", "kind": "YOUTUBE", "title": "ETA PRIME", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_0CVCfC_3iuHqmyClu59Uw", "on": true}
+]

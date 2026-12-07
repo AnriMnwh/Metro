@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360">
+  <defs>
+    <linearGradient id="bgGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A0A0D"/>
+      <stop offset="65%" stop-color="#0B0F14"/>
+      <stop offset="100%" stop-color="#071520"/>
+    </linearGradient>
+    <radialGradient id="cyanAura" cx="78%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#1BA1E2" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1BA1E2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tileArt1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1BA1E2"/>
+      <stop offset="100%" stop-color="#0050EF"/>
+    </linearGradient>
+    <linearGradient id="tileArt2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00ABA9"/>
+      <stop offset="100%" stop-color="#0B5077"/>
+    </linearGradient>
+    <linearGradient id="tileArt3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6A00FF"/>
+      <stop offset="100%" stop-color="#1BA1E2"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect width="1280" height="360" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Background -->
+    <rect width="1280" height="360" fill="url(#bgGlow)"/>
+    <rect width="1280" height="360" fill="url(#cyanAura)"/>
+
+    <!-- Subtle hairline grid -->
+    <g stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1">
+      <line x1="0" y1="90" x2="1280" y2="90"/>
+      <line x1="0" y1="180" x2="1280" y2="180"/>
+      <line x1="0" y1="270" x2="1280" y2="270"/>
+      <line x1="760" y1="0" x2="760" y2="360"/>
+      <line x1="940" y1="0" x2="940" y2="360"/>
+      <line x1="1120" y1="0" x2="1120" y2="360"/>
+    </g>
+
+    <!-- Left Brand Block -->
+    <g transform="translate(64, 74)">
+      <!-- Metro Split-Hinge Live Grid Mark -->
+      <rect x="0" y="0" width="96" height="96" rx="18" fill="#121216" stroke="#26262C" stroke-width="1.5"/>
+      <g transform="translate(-6, -6) scale(1)">
+        <path fill="#47474B" d="M31.85,32.4h7.9v7.9h-7.9z M41.95,32.4h7.9v7.9h-7.9z M53.25,66.8h21.8v8.8h-21.8z"/>
+        <path fill="#0E70A3" d="M31.85,42.5h18v16.9h-18z"/>
+        <path fill="#0B5077" d="M31.85,61.6h18v14h-18z"/>
+        <path fill="#1495D6" d="M56.65,35.8h15v25.4h-15z"/>
+        <path fill="#FFFFFF" d="M63.02,43.5L68.02,48.5L63.02,53.5L61.5,51.98L64.98,48.5L61.5,45.02Z"/>
+        <path fill="#FFFFFF" fill-rule="evenodd" d="M53.25,32.4h21.8v32.2h-21.8z M54.95,34.1h18.4v28.8h-18.4z"/>
+      </g>
+
+      <!-- Wordmark -->
+      <text x="118" y="64" fill="#FFFFFF" font-family="'Segoe UI Light','Segoe UI',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif" font-size="68" font-weight="300" letter-spacing="-1">Metro</text>
+      <text x="120" y="96" fill="#1BA1E2" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="2.4">UNIFIED ANDROID LAUNCHER</text>
+
+      <!-- Tagline -->
+      <text x="2" y="146" fill="#D4D4D8" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,sans-serif" font-size="21" font-weight="300">Live tiles for phones &amp; foldables. Landscape dashboard for handhelds.</text>
+
+      <!-- Mode Pills (sharp Metro geometry) -->
+      <g transform="translate(2, 174)">
+        <rect x="0" y="0" width="136" height="34" fill="#1BA1E2"/>
+        <text x="68" y="22" text-anchor="middle" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="600" letter-spacing="0.5">PHONE START</text>
+
+        <rect x="146" y="0" width="166" height="34" fill="#18181D" stroke="#2D2D35" stroke-width="1.5"/>
+        <text x="229" y="22" text-anchor="middle" fill="#E4E4E7" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="600" letter-spacing="0.5">FOLDABLE DUAL-PANE</text>
+
+        <rect x="322" y="0" width="186" height="34" fill="#18181D" stroke="#2D2D35" stroke-width="1.5"/>
+        <text x="415" y="22" text-anchor="middle" fill="#E4E4E7" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="600" letter-spacing="0.5">HANDHELD DASHBOARD</text>
+      </g>
+    </g>
+
+    <!-- Right Metro Live-Tile Mosaic -->
+    <g transform="translate(788, 34)">
+      <!-- Top Row: Wide Weather + Square Clock -->
+      <rect x="0" y="0" width="212" height="102" fill="url(#tileArt1)"/>
+      <circle cx="170" cy="36" r="14" fill="#FFFFFF" fill-opacity="0.9"/>
+      <rect x="146" y="42" width="38" height="14" rx="7" fill="#FFFFFF"/>
+      <text x="16" y="54" fill="#FFFFFF" font-family="'Segoe UI Light','Segoe UI',Arial,sans-serif" font-size="40" font-weight="300">72°</text>
+      <text x="16" y="88" fill="#FFFFFF" fill-opacity="0.88" font-family="'Segoe UI',Arial,sans-serif" font-size="12">Weather · Partly Cloudy</text>
+
+      <rect x="220" y="0" width="102" height="102" fill="#1A1A20"/>
+      <text x="234" y="48" fill="#FFFFFF" font-family="'Segoe UI Light','Segoe UI',Arial,sans-serif" font-size="28" font-weight="300">11:45</text>
+      <text x="234" y="68" fill="#1BA1E2" font-family="'Segoe UI',Arial,sans-serif" font-size="11" font-weight="600">MON 7</text>
+      <text x="234" y="88" fill="#A1A1AA" font-family="'Segoe UI',Arial,sans-serif" font-size="11">Clock</text>
+
+      <rect x="330" y="0" width="102" height="102" fill="#00ABA9"/>
+      <rect x="363" y="28" width="36" height="28" rx="4" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+      <circle cx="381" cy="42" r="6" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+      <text x="342" y="88" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="12">Camera</text>
+
+      <!-- Middle Row: Focused Hero Tile + Music Tile -->
+      <rect x="0" y="110" width="212" height="114" fill="url(#tileArt3)" stroke="#FFFFFF" stroke-width="3"/>
+      <polygon points="100,152 100,180 124,166" fill="#FFFFFF" fill-opacity="0.95"/>
+      <text x="16" y="132" fill="#FFFFFF" fill-opacity="0.72" font-family="'Segoe UI',Arial,sans-serif" font-size="10" font-weight="600" letter-spacing="1.2">HANDHELD HERO</text>
+      <text x="16" y="210" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="13" font-weight="600">Starlight Drift</text>
+
+      <rect x="220" y="110" width="212" height="114" fill="url(#tileArt2)"/>
+      <text x="234" y="138" fill="#FFFFFF" fill-opacity="0.22" font-family="'Segoe UI Light',Arial,sans-serif" font-size="28" font-weight="300">neon echo</text>
+      <text x="234" y="182" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="15" font-weight="600">Midnight Drive</text>
+      <text x="234" y="200" fill="#FFFFFF" fill-opacity="0.82" font-family="'Segoe UI',Arial,sans-serif" font-size="12">▶ Now Playing</text>
+
+      <!-- Bottom Row: 4 crisp small/medium tiles -->
+      <rect x="0" y="232" width="102" height="60" fill="#0E70A3"/>
+      <text x="12" y="278" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="11">Games &amp; apps</text>
+
+      <rect x="110" y="232" width="102" height="60" fill="#18181E"/>
+      <text x="122" y="278" fill="#E4E4E7" font-family="'Segoe UI',Arial,sans-serif" font-size="11">Quick settings</text>
+
+      <rect x="220" y="232" width="102" height="60" fill="#008A00"/>
+      <text x="232" y="278" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="11">Captures</text>
+
+      <rect x="330" y="232" width="102" height="60" fill="#1BA1E2"/>
+      <text x="342" y="278" fill="#FFFFFF" font-family="'Segoe UI',Arial,sans-serif" font-size="11">Live Tiles</text>
+    </g>
+
+    <!-- Outer hairline border -->
+    <rect x="0.75" y="0.75" width="1278.5" height="358.5" rx="15.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1.5"/>
+  </g>
+</svg>
