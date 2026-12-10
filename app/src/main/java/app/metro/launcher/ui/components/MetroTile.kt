@@ -41,6 +41,8 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import app.metro.core.ui.TileTextColor
+import app.metro.core.ui.resolveTileContentColor
 import app.metro.launcher.core.LocalAppGraph
 import app.metro.launcher.core.PadAction
 import app.metro.launcher.core.SoundPlayer
@@ -50,6 +52,7 @@ import app.metro.launcher.input.focusReturnPoint
 import app.metro.launcher.input.padInput
 import app.metro.launcher.ui.theme.LocalAccent
 import app.metro.launcher.ui.theme.LocalTileAlpha
+import app.metro.launcher.ui.theme.LocalTileTextColor
 import app.metro.launcher.ui.theme.Metro
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -69,8 +72,9 @@ fun MetroTile(
     focusRequester: FocusRequester? = null,
     background: Color = LocalAccent.current,
     seeThrough: Boolean = true,
+    labelScrim: Boolean = false,
     content: @Composable BoxScope.() -> Unit,
-) = MetroTileImpl(modifier, label, onClick, onMenu, focusRequester, background, seeThrough, UiSound.SELECT, content = content)
+) = MetroTileImpl(modifier, label, onClick, onMenu, focusRequester, background, seeThrough, UiSound.SELECT, labelScrim = labelScrim, content = content)
 
 @Composable
 internal fun MetroTileImpl(
@@ -104,19 +108,24 @@ internal fun MetroTileImpl(
 }
 
 private val TileLabelScrim = Brush.verticalGradient(listOf(Color.Transparent, Color(0xC0000000)))
+private val TileLabelLightScrim = Brush.verticalGradient(listOf(Color.Transparent, Color(0xC0FFFFFF)))
 
 /**
- * A tile's bottom-left label: 24 Regular, two lines, inset 18 / 15; dark on light tiles. When [scrim] is true
- * (full-bleed artwork), a bottom gradient scrim is drawn behind forced-white text so busy art remains legible.
+ * A tile's bottom-left label: 24 Regular, two lines, inset 18 / 15; dark on light tiles, or forced white/black via
+ * [LocalTileTextColor]. When [scrim] is true (full-bleed artwork), a bottom gradient scrim is drawn behind the text
+ * so busy art remains legible.
  */
 @Composable
 internal fun BoxScope.TileLabel(label: String, onLight: Boolean, scrim: Boolean = false) {
+    val textMode = LocalTileTextColor.current
     if (scrim) {
+        val textColor = resolveTileContentColor(textMode, Metro.Colors.TextPrimary)
+        val scrimBrush = if (textMode == TileTextColor.BLACK) TileLabelLightScrim else TileLabelScrim
         Box(
             Modifier
                 .align(Alignment.BottomStart)
                 .fillMaxWidth()
-                .background(TileLabelScrim)
+                .background(scrimBrush)
                 .padding(
                     start = Metro.Dimens.TileLabelStart,
                     end = Metro.Dimens.TileLabelStart,
@@ -126,14 +135,15 @@ internal fun BoxScope.TileLabel(label: String, onLight: Boolean, scrim: Boolean 
         ) {
             BasicText(
                 text = label,
-                style = Metro.Type.TileLabel,
+                style = Metro.Type.TileLabel.copy(color = textColor),
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
         }
         return
     }
-    val style = if (onLight) Metro.Type.TileLabel.copy(color = LabelOnLight) else Metro.Type.TileLabel
+    val autoColor = if (onLight) LabelOnLight else Metro.Colors.TextPrimary
+    val style = Metro.Type.TileLabel.copy(color = resolveTileContentColor(textMode, autoColor))
     BasicText(
         text = label,
         style = style,
@@ -237,6 +247,11 @@ internal fun isLightTile(background: Color, alpha: Float): Boolean =
 /** Text and glyph colour for anything drawn on [background]: dark on light accents, white otherwise. */
 internal fun contentOnAccent(background: Color, alpha: Float = 1f): Color =
     if (isLightTile(background, alpha)) LabelOnLight else Metro.Colors.TextPrimary
+
+/** Tile foreground colour respecting the user's uniform [LocalTileTextColor] preference. */
+@Composable
+internal fun tileContentColor(background: Color, alpha: Float = 1f): Color =
+    resolveTileContentColor(LocalTileTextColor.current, contentOnAccent(background, alpha))
 
 /** Focus frame fade plus the FOCUS sound, shared by tiles, rows and flyout rows. Reads happen in draw, not composition. */
 @Stable

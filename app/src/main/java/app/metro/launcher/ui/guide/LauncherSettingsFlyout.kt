@@ -52,6 +52,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -61,6 +62,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.metro.core.ui.MetroPalette
+import app.metro.core.ui.TileTextColor
 import app.metro.launcher.BuildConfig
 import app.metro.launcher.core.BackdropStore
 import app.metro.launcher.core.ContentSource
@@ -291,9 +293,9 @@ private fun MainPage(
     FlyoutSection("Personalize")
     if (bridge != null && syncTheme) {
         val phonePrefs by bridge.phoneGraph.settings.prefs.collectAsStateWithLifecycle()
+        val sysArgb = colorResource(android.R.color.system_accent1_500).toArgb()
         FlyoutToggle("Match system accent", phonePrefs.dynamicSystemAccent) { on ->
             scope.launch {
-                val sysArgb = context.getColor(android.R.color.system_accent1_500)
                 if (on) {
                     bridge.phoneGraph.settings.update { it.copy(dynamicSystemAccent = true) }
                     graph.settings.update { it.copy(accentArgb = sysArgb) }
@@ -321,6 +323,16 @@ private fun MainPage(
         update { it.copy(accentArgb = argb) }
         if (bridge != null && syncTheme) {
             scope.launch { bridge.phoneGraph.settings.update { it.copy(accentArgb = argb, dynamicSystemAccent = false) } }
+        }
+    }
+    FlyoutChoice(
+        label = "Tile text color",
+        options = remember { TileTextColor.entries.map { it to it.label } },
+        selected = prefs.tileTextColor,
+    ) { colorMode ->
+        update { it.copy(tileTextColor = colorMode) }
+        if (bridge != null && syncTheme) {
+            scope.launch { bridge.phoneGraph.settings.update { it.copy(tileTextColor = colorMode) } }
         }
     }
     PageEntry(entries.getValue(SettingsPage.PROFILE)) {

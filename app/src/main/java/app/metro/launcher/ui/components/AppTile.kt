@@ -61,8 +61,11 @@ import app.metro.launcher.unified.LocalUnifiedBridge
 import app.metro.launcher.unified.HandheldLiveAppTileContent
 import app.metro.launcher.data.art.ART_RETRY_MS
 import app.metro.launcher.data.art.artShapeFor
+import app.metro.core.ui.TileTextColor
+import app.metro.core.ui.resolveTileContentColor
 import app.metro.launcher.ui.collection.isGame
 import app.metro.launcher.ui.theme.LocalOled
+import app.metro.launcher.ui.theme.LocalTileTextColor
 import app.metro.launcher.ui.theme.Metro
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -239,21 +242,24 @@ private fun TileArtContent(art: TileArt) {
     )
 }
 
-/** The hero caption: a black 60 % box, 80 high, hugging the 42 Light title at the bottom-left. */
+/** The hero caption: a contrasting 60 % box, 80 high, hugging the 42 Light title at the bottom-left. */
 @Composable
 internal fun BoxScope.HeroCaption(label: String) {
+    val textMode = LocalTileTextColor.current
+    val captionBg = if (textMode == TileTextColor.BLACK) Color(0xCCFFFFFF) else Metro.Colors.CaptionBox
+    val captionFg = resolveTileContentColor(textMode, Metro.Colors.TextPrimary)
     Box(
         Modifier
             .align(Alignment.BottomStart)
             .wrapContentWidth(Alignment.Start)
             .height(Metro.Dimens.HeroCaptionHeight)
-            .background(Metro.Colors.CaptionBox)
+            .background(captionBg)
             .padding(horizontal = Metro.Dimens.HeroCaptionInset),
         contentAlignment = Alignment.CenterStart,
     ) {
         BasicText(
             text = label,
-            style = Metro.Type.HeroCaption,
+            style = Metro.Type.HeroCaption.copy(color = captionFg),
             maxLines = 1,
             softWrap = false,
             overflow = TextOverflow.Ellipsis,

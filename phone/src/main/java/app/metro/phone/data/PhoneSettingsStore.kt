@@ -15,6 +15,7 @@ import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import app.metro.core.io.ImageImporter
+import app.metro.core.ui.TileTextColor
 import app.metro.phone.model.PhonePrefs
 import app.metro.phone.model.ScreenPosture
 import app.metro.phone.ui.components.extractWallpaperAccentPalette
@@ -223,6 +224,7 @@ class PhoneSettingsStore(
         .put("tileCornerRadiusDp", p.tileCornerRadiusDp)
         .put("startSidePaddingDp", p.startSidePaddingDp)
         .put("tileLabelMode", p.tileLabelMode.name)
+        .put("tileTextColor", p.tileTextColor.name)
         .put("iconScalePct", p.iconScalePct)
         .put("badgeStyle", p.badgeStyle.name)
         .put("liveTileCadence", p.liveTileCadence.name)
@@ -274,6 +276,7 @@ class PhoneSettingsStore(
                 tileCornerRadiusDp = o.optInt("tileCornerRadiusDp", cur.tileCornerRadiusDp).coerceIn(0, 12),
                 startSidePaddingDp = o.optInt("startSidePaddingDp", cur.startSidePaddingDp).coerceIn(0, 16),
                 tileLabelMode = o.optString("tileLabelMode").let { runCatching { TileLabelMode.valueOf(it) }.getOrNull() } ?: cur.tileLabelMode,
+                tileTextColor = o.optString("tileTextColor").let { runCatching { TileTextColor.valueOf(it) }.getOrNull() } ?: cur.tileTextColor,
                 iconScalePct = o.optInt("iconScalePct", cur.iconScalePct).coerceIn(75, 130),
                 badgeStyle = o.optString("badgeStyle").let { runCatching { NotificationBadgeStyle.valueOf(it) }.getOrNull() } ?: cur.badgeStyle,
                 liveTileCadence = o.optString("liveTileCadence").let { runCatching { LiveTileCadence.valueOf(it) }.getOrNull() } ?: cur.liveTileCadence,
@@ -363,6 +366,7 @@ class PhoneSettingsStore(
             tileCornerRadiusDp = (p[K_TILE_RADIUS] ?: d.tileCornerRadiusDp).coerceIn(0, 12),
             startSidePaddingDp = (p[K_START_SIDE_PAD] ?: d.startSidePaddingDp).coerceIn(0, 16),
             tileLabelMode = p[K_TILE_LABEL_MODE]?.let { runCatching { TileLabelMode.valueOf(it) }.getOrNull() } ?: d.tileLabelMode,
+            tileTextColor = p[K_TILE_TEXT_COLOR]?.let { runCatching { TileTextColor.valueOf(it) }.getOrNull() } ?: d.tileTextColor,
             iconScalePct = (p[K_ICON_SCALE] ?: d.iconScalePct).coerceIn(75, 130),
             badgeStyle = p[K_BADGE_STYLE]?.let { runCatching { NotificationBadgeStyle.valueOf(it) }.getOrNull() } ?: d.badgeStyle,
             liveTileCadence = p[K_LIVE_CADENCE]?.let { runCatching { LiveTileCadence.valueOf(it) }.getOrNull() } ?: d.liveTileCadence,
@@ -440,6 +444,7 @@ class PhoneSettingsStore(
         m[K_TILE_RADIUS] = next.tileCornerRadiusDp
         m[K_START_SIDE_PAD] = next.startSidePaddingDp
         m[K_TILE_LABEL_MODE] = next.tileLabelMode.name
+        m[K_TILE_TEXT_COLOR] = next.tileTextColor.name
         m[K_ICON_SCALE] = next.iconScalePct
         m[K_BADGE_STYLE] = next.badgeStyle.name
         m[K_LIVE_CADENCE] = next.liveTileCadence.name
@@ -515,6 +520,7 @@ class PhoneSettingsStore(
         val K_TILE_RADIUS = intPreferencesKey("tile_corner_radius_dp")
         val K_START_SIDE_PAD = intPreferencesKey("start_side_padding_dp")
         val K_TILE_LABEL_MODE = stringPreferencesKey("tile_label_mode")
+        val K_TILE_TEXT_COLOR = stringPreferencesKey("tile_text_color")
         val K_ICON_SCALE = intPreferencesKey("icon_scale_pct")
         val K_BADGE_STYLE = stringPreferencesKey("badge_style")
         val K_LIVE_CADENCE = stringPreferencesKey("live_cadence")

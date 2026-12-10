@@ -1,5 +1,7 @@
 package app.metro.launcher.core
 
+import app.metro.core.ui.TileTextColor
+
 typealias AppKey = app.metro.core.model.AppKey
 typealias RomRef = app.metro.core.model.RomRef
 typealias AppEntry = app.metro.core.model.AppEntry
@@ -33,6 +35,7 @@ enum class InGameMode { WARM, DEEP }
  */
 data class LauncherPrefs(
     val accentArgb: Int = 0xFF0063B1.toInt(),
+    val tileTextColor: TileTextColor = TileTextColor.AUTO,
     val soundsOn: Boolean = true,
     val hasBackground: Boolean = false,
     val backgroundDim: Float = 0.3f,

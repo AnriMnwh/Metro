@@ -128,6 +128,23 @@ fun contentOnSurface(
     backdrop: Color = Color.Black,
 ): Color = if (isLightSurface(background, alpha, backdrop)) darkContent else lightContent
 
+enum class TileTextColor(val label: String) {
+    AUTO("Auto"),
+    WHITE("White"),
+    BLACK("Black"),
+}
+
+fun resolveTileContentColor(
+    mode: TileTextColor,
+    autoColor: Color,
+    lightContent: Color = Color.White,
+    darkContent: Color = Color.Black,
+): Color = when (mode) {
+    TileTextColor.AUTO -> autoColor
+    TileTextColor.WHITE -> lightContent
+    TileTextColor.BLACK -> darkContent
+}
+
 /**
  * Runs [block] whenever [Lifecycle] reaches [state], cancels it when the lifecycle drops below, and returns once
  * DESTROYED. Avoids lint's RepeatOnLifecycleWrongUsage false-positive inside Composable LaunchedEffects.

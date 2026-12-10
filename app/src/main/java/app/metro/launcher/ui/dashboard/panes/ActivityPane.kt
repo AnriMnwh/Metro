@@ -81,7 +81,9 @@ import app.metro.launcher.ui.dashboard.paneItem
 import app.metro.launcher.ui.components.artPlaceholder
 import app.metro.launcher.ui.dashboard.rememberEntrance
 import app.metro.launcher.input.rememberFocusMemory
+import app.metro.launcher.ui.components.tileContentColor
 import app.metro.launcher.ui.theme.LocalAccent
+import app.metro.launcher.ui.theme.LocalTileAlpha
 import app.metro.launcher.ui.theme.Metro
 import java.io.File
 import java.time.LocalDate
@@ -204,7 +206,7 @@ private fun ProfileBlock(
 ) {
     val d = Metro.Dimens
     val graph = LocalAppGraph.current
-    val onAccent = app.metro.launcher.ui.components.contentOnAccent(LocalAccent.current)
+    val onAccent = tileContentColor(LocalAccent.current, LocalTileAlpha.current)
     val openSettings = { onEvent(NavEvent.Open(Overlay.LauncherSettings)) }
 
     MetroTile(

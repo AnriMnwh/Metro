@@ -72,7 +72,9 @@ import app.metro.core.model.UiSound
 import app.metro.core.system.CoreMediaStore.hasVisualMediaAccess
 import app.metro.core.system.FoldablePostureClassifier
 import app.metro.core.ui.MetroPalette
+import app.metro.core.ui.TileTextColor
 import app.metro.core.ui.contentOnSurface
+import app.metro.core.ui.resolveTileContentColor
 import app.metro.phone.LocalPhoneGraph
 import app.metro.phone.data.AiAvailabilityState
 import app.metro.phone.data.AiLayoutArchitect
@@ -366,11 +368,12 @@ private fun LookSettingsBody(
             alpha = if (isFullBgPreview || prefs.wallpaperStyle == WallpaperStyle.SYSTEM_LIVE_WALLPAPER) prefs.tileAlpha else 1f,
         )
         val previewBackdrop = if (hasFullBgArt) Color(0xFF1A1A1A) else scheme.canvas
-        val previewFg = if (isCutoutPreview && previewWp.bitmap != null) {
+        val autoPreviewFg = if (isCutoutPreview && previewWp.bitmap != null) {
             Color.White
         } else {
             contentOnSurface(scheme.accent, previewFill.alpha, backdrop = previewBackdrop)
         }
+        val previewFg = resolveTileContentColor(prefs.tileTextColor, autoPreviewFg)
         val previewIconDp = (38f * (prefs.iconScalePct / 100f)).dp
         val previewCanvasBg = if (prefs.lightTheme) Color(0xFFFFFFFF) else Color(0xFF000000)
 
@@ -527,6 +530,19 @@ private fun LookSettingsBody(
                 }
             }
         }
+    }
+
+    // 3b. Tile Text Color (Uniform Auto / White / Black inside tiles)
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        SettingsSection("TILE TEXT COLOR")
+        MetroSegmentedControl(
+            options = TileTextColor.entries.map { it to it.label },
+            selected = prefs.tileTextColor,
+            onSelect = { mode ->
+                graph.sounds.play(UiSound.SELECT)
+                scope.launch { graph.settings.update { it.copy(tileTextColor = mode) } }
+            },
+        )
     }
 
     // 4. Wallpaper Style (Structured Radio Option Card + Photo Actions + Real Sliders!)

@@ -133,6 +133,7 @@ import app.metro.core.system.CoreNotificationMapper
 import app.metro.core.ui.MetroEasings
 import app.metro.core.ui.MetroPalette
 import app.metro.core.ui.contentOnSurface
+import app.metro.core.ui.resolveTileContentColor
 import app.metro.phone.LocalPhoneGraph
 import app.metro.phone.data.AiAvailabilityState
 import app.metro.phone.data.BriefingEngine
@@ -3806,7 +3807,8 @@ private fun FolderChildTile(
     val isCutoutMode = prefs.wallpaperStyle == WallpaperStyle.WP81_CUTOUT_PARALLAX ||
         prefs.wallpaperStyle == WallpaperStyle.FLUENT_ACRYLIC_CUTOUT
     val cutout = isCutoutMode && icon?.monochromeGlyph != null
-    val contentColor = if (cutout) Color.White else contentOnSurface(scheme.accent, backdrop = scheme.canvas)
+    val autoContentColor = if (cutout) Color.White else contentOnSurface(scheme.accent, backdrop = scheme.canvas)
+    val contentColor = resolveTileContentColor(prefs.tileTextColor, autoContentColor)
     val isSmall = colSpan == 1 && rowSpan == 1
 
     Box(modifier.size(widthDp, heightDp)) {

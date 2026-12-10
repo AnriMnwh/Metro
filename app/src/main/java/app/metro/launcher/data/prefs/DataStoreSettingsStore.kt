@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
+import app.metro.core.ui.TileTextColor
 import app.metro.launcher.core.GuideTrigger
 import app.metro.launcher.core.InGameMode
 import app.metro.launcher.core.LauncherPrefs
@@ -30,6 +31,7 @@ import kotlinx.coroutines.sync.withLock
 class DataStoreSettingsStore(private val store: DataStore<Preferences>, scope: CoroutineScope) : SettingsStore {
     private val version = intPreferencesKey("prefs_version")
     private val accent = intPreferencesKey("accent")
+    private val tileTextColorKey = stringPreferencesKey("tile_text_color")
     private val sounds = booleanPreferencesKey("sounds_on")
     private val hasBackground = booleanPreferencesKey("has_background")
     private val dim = floatPreferencesKey("background_dim")
@@ -65,6 +67,7 @@ class DataStoreSettingsStore(private val store: DataStore<Preferences>, scope: C
                 if (after != before) p[key] = after
             }
             put(accent, old.accentArgb, n.accentArgb)
+            put(tileTextColorKey, old.tileTextColor.name, n.tileTextColor.name)
             put(sounds, old.soundsOn, n.soundsOn)
             put(hasBackground, old.hasBackground, n.hasBackground)
             put(dim, old.backgroundDim, n.backgroundDim.coerceIn(0f, 1f))
@@ -115,6 +118,7 @@ class DataStoreSettingsStore(private val store: DataStore<Preferences>, scope: C
         val d = DEFAULTS
         return LauncherPrefs(
             accentArgb = p[accent] ?: d.accentArgb,
+            tileTextColor = p[tileTextColorKey]?.let { s -> TileTextColor.entries.firstOrNull { it.name == s } } ?: d.tileTextColor,
             soundsOn = p[sounds] ?: d.soundsOn,
             hasBackground = p[hasBackground] ?: d.hasBackground,
             backgroundDim = p[dim] ?: d.backgroundDim,

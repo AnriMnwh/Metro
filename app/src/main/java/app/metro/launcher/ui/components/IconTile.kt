@@ -16,7 +16,7 @@ import app.metro.launcher.ui.theme.Metro
 /** See-through accent tile with a white glyph (dark on light accents) above the label ("Games & apps", "Quick settings"…). */
 @Composable
 fun IconTile(icon: ImageVector, label: String, modifier: Modifier, onClick: () -> Unit) {
-    val tint = contentOnAccent(LocalAccent.current, LocalTileAlpha.current)
+    val tint = tileContentColor(LocalAccent.current, LocalTileAlpha.current)
     MetroTile(modifier = modifier, label = label, onClick = onClick) {
         Image(
             imageVector = icon,

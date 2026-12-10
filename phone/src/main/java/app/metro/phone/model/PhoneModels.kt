@@ -1,6 +1,7 @@
 package app.metro.phone.model
 
 import app.metro.core.model.AppKey
+import app.metro.core.ui.TileTextColor
 import app.metro.phone.ui.theme.AllAppsViewMode
 import app.metro.phone.ui.theme.EmptySpaceDoubleTap
 import app.metro.phone.ui.theme.FocusProfile
@@ -221,6 +222,7 @@ data class PhonePrefs(
     val tileCornerRadiusDp: Int = 0,
     val startSidePaddingDp: Int = 6,
     val tileLabelMode: TileLabelMode = TileLabelMode.ALL_EXCEPT_SMALL,
+    val tileTextColor: TileTextColor = TileTextColor.AUTO,
     val iconScalePct: Int = 100,
     val badgeStyle: NotificationBadgeStyle = NotificationBadgeStyle.COUNT_AND_FLIP,
     val liveTileCadence: LiveTileCadence = LiveTileCadence.NORMAL,

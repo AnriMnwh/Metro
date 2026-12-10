@@ -27,7 +27,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import app.metro.core.ui.TileTextColor
+import app.metro.core.ui.resolveTileContentColor
 import app.metro.launcher.ui.theme.LocalAccent
+import app.metro.launcher.ui.theme.LocalTileTextColor
 import app.metro.launcher.ui.theme.Metro
 
 /**
@@ -51,6 +54,11 @@ fun MediaTile(
 ) {
     val placeholder = artPlaceholder()
     val fill = if (image == null) LocalAccent.current.copy(alpha = EMPTY_ACCENT_ALPHA).compositeOver(placeholder) else placeholder
+    val textMode = LocalTileTextColor.current
+    val titleColor = resolveTileContentColor(textMode, Metro.Colors.TextPrimary)
+    val subColor = if (textMode == TileTextColor.BLACK) Color(0xCC000000) else Metro.Colors.TextSecondary
+    val stripBg = if (textMode == TileTextColor.BLACK) CaptionLightBox else Metro.Colors.CaptionBox
+    val scrimBrush = if (textMode == TileTextColor.BLACK) CaptionLightScrim else CaptionScrim
     Box(
         modifier
             .then(rememberMetroInput(onClick = onClick, onX = onX))
@@ -67,7 +75,7 @@ fun MediaTile(
                     .align(Alignment.BottomStart)
                     .fillMaxWidth()
                     .height(Metro.Dimens.NowPlayingStrip)
-                    .background(Metro.Colors.CaptionBox),
+                    .background(stripBg),
                 verticalAlignment = Alignment.CenterVertically,
                 content = strip,
             )
@@ -76,7 +84,7 @@ fun MediaTile(
                 Modifier
                     .align(Alignment.BottomStart)
                     .fillMaxWidth()
-                    .background(CaptionScrim)
+                    .background(scrimBrush)
                     .padding(
                         start = Metro.Dimens.TileLabelStart,
                         end = Metro.Dimens.TileLabelStart,
@@ -86,13 +94,13 @@ fun MediaTile(
             ) {
                 BasicText(
                     text = title,
-                    style = if (large) Metro.Type.MenuTitle else Metro.Type.TileLabel,
+                    style = (if (large) Metro.Type.MenuTitle else Metro.Type.TileLabel).copy(color = titleColor),
                     maxLines = titleLines,
                     softWrap = titleLines > 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 if (subtitle != null) {
-                    BasicText(subtitle, style = Metro.Type.ListSubLine, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
+                    BasicText(subtitle, style = Metro.Type.ListSubLine.copy(color = subColor), maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -100,6 +108,8 @@ fun MediaTile(
 }
 
 private val CaptionScrim = Brush.verticalGradient(listOf(Color.Transparent, Metro.Colors.CaptionBox))
+private val CaptionLightBox = Color(0xCCFFFFFF)
+private val CaptionLightScrim = Brush.verticalGradient(listOf(Color.Transparent, CaptionLightBox))
 
 /** Accent strength of a media tile with no image: visible on black, still clearly a placeholder. */
 private const val EMPTY_ACCENT_ALPHA = 0.3f

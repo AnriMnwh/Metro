@@ -92,6 +92,7 @@ import app.metro.launcher.ui.components.clearPackageIcons
 import app.metro.launcher.ui.components.rememberBurnInState
 import app.metro.launcher.ui.theme.LocalOled
 import app.metro.launcher.ui.theme.LocalTileAlpha
+import app.metro.launcher.ui.theme.LocalTileTextColor
 import app.metro.launcher.ui.theme.MetroTheme
 import app.metro.launcher.unified.HandheldLiveHubKind
 import app.metro.launcher.unified.HandheldLiveHubOverlay
@@ -1195,6 +1196,7 @@ fun MetroHost(
     val ready by remember { derivedStateOf { prefs.value != null } }
     if (!ready) return
     val accentArgb by remember { derivedStateOf { prefs.value?.accentArgb ?: LauncherPrefs().accentArgb } }
+    val tileTextColor by remember { derivedStateOf { prefs.value?.tileTextColor ?: LauncherPrefs().tileTextColor } }
     val oled by remember { derivedStateOf { prefs.value?.oled ?: LauncherPrefs().oled } }
     val tileAlpha by remember { derivedStateOf { if (oled) 1f else prefs.value?.tileAlpha ?: 1f } }
     val keyOverlay by remember { derivedStateOf { prefs.value?.keyOverlay == true } }
@@ -1212,6 +1214,7 @@ fun MetroHost(
             LocalAppGraph provides graph,
             LocalOled provides oled,
             LocalTileAlpha provides tileAlpha,
+            LocalTileTextColor provides tileTextColor,
             LocalLaunchZoom provides zoom,
             LocalArtTracker provides artTracker,
             LocalUiMemory provides nav.ui,

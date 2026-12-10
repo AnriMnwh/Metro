@@ -53,7 +53,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.SolidColor
@@ -89,8 +88,10 @@ import app.metro.core.system.DeviceProfileDetector
 import app.metro.core.system.MetroExperienceMode
 import app.metro.core.ui.CoreFlipTileFaces
 import app.metro.core.ui.MetroFonts
+import app.metro.core.ui.TileTextColor
 import app.metro.core.ui.contentOnSurface
 import app.metro.core.ui.rememberCoreTileTick
+import app.metro.core.ui.resolveTileContentColor
 import app.metro.launcher.core.Feature
 import app.metro.launcher.core.GameStat
 import app.metro.launcher.core.LauncherPrefs
@@ -103,11 +104,13 @@ import app.metro.launcher.input.FocusQuiet
 import app.metro.launcher.ui.components.LocalBurnIn
 import app.metro.launcher.ui.components.MetroTile
 import app.metro.launcher.ui.components.SectionHeader
+import app.metro.launcher.ui.components.tileContentColor
 import app.metro.launcher.ui.dashboard.PaneHost
 import app.metro.launcher.ui.dashboard.paneItem
 import app.metro.launcher.ui.dashboard.panePlace
 import app.metro.launcher.ui.theme.LocalAccent
 import app.metro.launcher.ui.theme.LocalTileAlpha
+import app.metro.launcher.ui.theme.LocalTileTextColor
 import app.metro.launcher.ui.theme.Metro
 import app.metro.phone.PhoneGraph
 import app.metro.phone.data.BriefingEngine
@@ -117,8 +120,6 @@ import app.metro.phone.ui.components.MetroGlyph
 import app.metro.phone.ui.components.MetroGlyphIcon
 import app.metro.phone.ui.components.WeatherConditionIcon
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -197,11 +198,9 @@ internal fun rememberHoistedHandheldLiveState(): HoistedHandheldLiveState? {
     if (!uPrefs.handheldLiveTilesEnabled) return null
 
     val hhPrefs by graph.settings.prefs.collectAsState(initial = LauncherPrefs())
-    val phoneHideBody by remember(bridge.phoneGraph) {
-        combine(bridge.phoneGraph.settings.loaded, bridge.phoneGraph.settings.prefs) { loaded, p ->
-            !loaded || p.hideNotificationBody
-        }.distinctUntilChanged()
-    }.collectAsState(initial = !bridge.phoneGraph.settings.loaded.value || bridge.phoneGraph.settings.prefs.value.hideNotificationBody)
+    val phoneLoaded by bridge.phoneGraph.settings.loaded.collectAsState()
+    val phonePrefs by bridge.phoneGraph.settings.prefs.collectAsState()
+    val phoneHideBody = !phoneLoaded || phonePrefs.hideNotificationBody
     val lockedPkgs by bridge.phoneGraph.lockedPackages.collectAsState()
     val notifsByPkg by bridge.phoneGraph.notificationsByPackage.collectAsState()
     val statsFlow = remember(graph, hhPrefs.isOn(Feature.PLAY_STATS)) {
@@ -457,7 +456,7 @@ internal fun HandheldHomeLiveSection(
                 },
                 onMenu = { bridge.onOpenLiveHub(HandheldLiveHubKind.LIVE_SETTINGS) },
             ) {
-                val fg = contentOnSurface(accent)
+                val fg = tileContentColor(accent, LocalTileAlpha.current)
                 val hostLabel = remember(bm.url) {
                     bm.url.removePrefix("https://").removePrefix("http://").removePrefix("www.").substringBefore('/')
                 }
@@ -488,6 +487,8 @@ private fun HandheldMusicLiveTile(
     modifier: Modifier,
 ) {
     val density = LocalDensity.current
+    val textMode = LocalTileTextColor.current
+    val tileAlpha = LocalTileAlpha.current
     MetroTile(
         modifier = modifier,
         label = if (nowPlaying == null) "Music" else null,
@@ -497,23 +498,25 @@ private fun HandheldMusicLiveTile(
         background = accent,
     ) {
         if (nowPlaying == null) {
+            val emptyFg = tileContentColor(accent, tileAlpha)
             Column(Modifier.align(Alignment.TopStart).padding(18.dp)) {
                 BasicText(
                     text = "NOW PLAYING",
-                    style = TextStyle(fontFamily = MetroFonts.Selawik, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = contentOnSurface(accent).copy(alpha = 0.7f)),
+                    style = TextStyle(fontFamily = MetroFonts.Selawik, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = emptyFg.copy(alpha = 0.7f)),
                 )
                 BasicText(
                     text = "nothing playing",
-                    style = TextStyle(fontFamily = MetroFonts.Selawik, fontWeight = FontWeight.Light, fontSize = 28.sp, color = contentOnSurface(accent)),
+                    style = TextStyle(fontFamily = MetroFonts.Selawik, fontWeight = FontWeight.Light, fontSize = 28.sp, color = emptyFg),
                 )
             }
         } else {
             val art = nowPlaying.art
             if (art != null) {
                 Image(bitmap = art, contentDescription = nowPlaying.title, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-                Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.52f)))
+                val artScrim = if (textMode == TileTextColor.BLACK) Color.White.copy(alpha = 0.62f) else Color.Black.copy(alpha = 0.52f)
+                Box(Modifier.fillMaxSize().background(artScrim))
             }
-            val fg = if (art != null) Color.White else contentOnSurface(accent)
+            val fg = if (art != null) resolveTileContentColor(textMode, Color.White) else tileContentColor(accent, tileAlpha)
             val driftRangePx = with(density) { 120.dp.toPx() }
             val driftState = if (live && nowPlaying.playing) {
                 rememberInfiniteTransition(label = "hhMusic").animateFloat(
@@ -575,7 +578,7 @@ private fun HandheldWeatherLiveTile(
     onMenu: () -> Unit,
     modifier: Modifier,
 ) {
-    val fg = contentOnSurface(accent)
+    val fg = tileContentColor(accent, LocalTileAlpha.current)
     val tick = rememberCoreTileTick("hh_weather", enabled = live && weather != null, basePeriodMs = cadenceMs)
     val showBack = live && weather != null && ((tick and 1) == 1)
 
@@ -655,7 +658,7 @@ private fun HandheldClockControllerLiveTile(
     onMenu: () -> Unit,
     modifier: Modifier,
 ) {
-    val fg = contentOnSurface(accent)
+    val fg = tileContentColor(accent, LocalTileAlpha.current)
     val ctrl = hardware.activeController
     val tick = rememberCoreTileTick("hh_clock_ctrl", enabled = live, basePeriodMs = cadenceMs)
     val showBack = live && ((tick and 1) == 1)
@@ -751,6 +754,7 @@ private fun HandheldCapturesLiveTile(
         onMenu = onMenu,
         seeThrough = bmp == null,
         background = accent,
+        labelScrim = bmp != null,
     ) {
         val img = bmp
         if (img != null) {
@@ -766,11 +770,10 @@ private fun HandheldCapturesLiveTile(
                         scaleY = s
                     },
             )
-            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.6f)))))
         } else {
             BasicText(
                 text = "No screenshots yet",
-                style = TextStyle(fontFamily = MetroFonts.Selawik, fontWeight = FontWeight.Light, fontSize = 24.sp, color = contentOnSurface(accent)),
+                style = TextStyle(fontFamily = MetroFonts.Selawik, fontWeight = FontWeight.Light, fontSize = 24.sp, color = tileContentColor(accent, LocalTileAlpha.current)),
                 modifier = Modifier.align(Alignment.TopStart).padding(18.dp),
             )
         }
@@ -811,7 +814,7 @@ internal fun BoxScope.HandheldLiveAppTileContent(
     LaunchedEffect(showBack) { onBackVisibleChanged(showBack) }
 
     val accent = LocalAccent.current
-    val fg = contentOnSurface(accent)
+    val fg = tileContentColor(accent)
 
     CoreFlipTileFaces(
         showBack = showBack,
@@ -1385,7 +1388,7 @@ private fun HandheldPhoneSwitchTile(
     onMenu: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val fg = contentOnSurface(accent, LocalTileAlpha.current)
+    val fg = tileContentColor(accent, LocalTileAlpha.current)
     MetroTile(
         modifier = modifier,
         label = "Phone Start",

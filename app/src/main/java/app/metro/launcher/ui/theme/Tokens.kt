@@ -14,6 +14,7 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import app.metro.core.ui.MetroFonts
 import app.metro.core.ui.MetroPalette
+import app.metro.core.ui.TileTextColor
 
 /**
  * Design tokens for the late-2014/2015 dashboard. Every dp/sp is a 1080p design pixel because [MetroTheme] scales
@@ -305,3 +306,6 @@ val LocalTileAlpha: ProvidableCompositionLocal<Float> = compositionLocalOf { 1f 
 
 /** OLED black mode: pure black page and art placeholders, no backdrop. Provided by the activity; default off. */
 val LocalOled: ProvidableCompositionLocal<Boolean> = compositionLocalOf { false }
+
+/** Uniform tile text color override (`Auto`, `White`, or `Black`). Provided by [app.metro.launcher.MetroHost]. */
+val LocalTileTextColor: ProvidableCompositionLocal<TileTextColor> = compositionLocalOf { TileTextColor.AUTO }

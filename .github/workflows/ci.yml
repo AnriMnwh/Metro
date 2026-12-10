@@ -4,6 +4,7 @@ on:
   push:
     branches: ["**"]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -36,11 +37,25 @@ jobs:
       - name: Unit tests and lint
         run: ./gradlew :core:testDebugUnitTest :phone:testDebugUnitTest :phone:lintDebug :app:testDebugUnitTest :app:lintDebug --stacktrace
 
+      - name: Assemble debug APK
+        run: ./gradlew :app:assembleDebug --stacktrace
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: metro-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          retention-days: 14
+
       - name: Upload reports
         if: failure()
         uses: actions/upload-artifact@v7
         with:
           name: reports
           path: |
+            core/build/reports/
+            core/build/test-results/
+            phone/build/reports/
+            phone/build/test-results/
             app/build/reports/
             app/build/test-results/

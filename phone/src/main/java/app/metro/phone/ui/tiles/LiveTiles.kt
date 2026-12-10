@@ -84,7 +84,9 @@ import app.metro.core.system.ClockBatterySnapshot
 import app.metro.core.system.CoreMediaStore
 import app.metro.core.system.CoreNotificationMapper
 import app.metro.core.ui.MetroEasings
+import app.metro.core.ui.TileTextColor
 import app.metro.core.ui.contentOnSurface
+import app.metro.core.ui.resolveTileContentColor
 import app.metro.core.ui.whileAtLeast
 import app.metro.phone.LocalPhoneGraph
 import app.metro.phone.data.CalendarAgendaItem
@@ -343,11 +345,16 @@ fun MetroStartTileView(
     val cutoutActive = cutoutEligible && wp.bitmap != null
     val contrastBackdrop = if (overDimmedWallpaper) Color(0xFF1A1A1A) else scheme.canvas
 
-    val contentColor = when {
+    val autoContentColor = when {
         isSectionHeader -> scheme.textPrimary
         hasCustomPhoto || cutoutActive || tile.kind is TileKind.InstallPlaceholder -> Color.White
         isGlassOverride -> if (overDimmedWallpaper) Color.White else scheme.textPrimary
         else -> contentOnSurface(baseAccent, tileFillAlpha, backdrop = contrastBackdrop)
+    }
+    val contentColor = if (isSectionHeader) {
+        scheme.textPrimary
+    } else {
+        resolveTileContentColor(prefs.tileTextColor, autoContentColor)
     }
 
     val tileShape = if (prefs.tileCornerRadiusDp > 0) RoundedCornerShape(prefs.tileCornerRadiusDp.dp) else null
@@ -422,6 +429,7 @@ fun MetroStartTileView(
         ) {
             val photoBackdrop = customPhoto
             if (photoBackdrop != null && !isSectionHeader) {
+                val scrimBase = if (prefs.tileTextColor == TileTextColor.BLACK) Color.White else Color.Black
                 Image(
                     bitmap = photoBackdrop,
                     contentDescription = null,
@@ -433,9 +441,9 @@ fun MetroStartTileView(
                         .fillMaxSize()
                         .background(
                             Brush.verticalGradient(
-                                0f to Color.Black.copy(alpha = 0.12f),
-                                0.55f to Color.Black.copy(alpha = 0.18f),
-                                1f to Color.Black.copy(alpha = 0.62f),
+                                0f to scrimBase.copy(alpha = 0.12f),
+                                0.55f to scrimBase.copy(alpha = 0.18f),
+                                1f to scrimBase.copy(alpha = 0.62f),
                             ),
                         ),
                 )
@@ -500,6 +508,7 @@ fun MetroStartTileView(
                     contacts = contacts,
                     showPhotos = prefs.peopleShowPhotos,
                     contentColor = contentColor,
+                    tileTextColor = prefs.tileTextColor,
                     live = allowLiveMotion,
                     tileSeed = tile.id,
                 )
@@ -508,6 +517,7 @@ fun MetroStartTileView(
                     rowSpan = rowSpan,
                     photos = photos,
                     contentColor = contentColor,
+                    tileTextColor = prefs.tileTextColor,
                     live = allowLiveMotion,
                     tileSeed = tile.id,
                 )
@@ -518,6 +528,7 @@ fun MetroStartTileView(
                     showAlbumArt = prefs.musicShowAlbumArt,
                     marqueeEnabled = prefs.musicMarqueeEnabled,
                     contentColor = contentColor,
+                    tileTextColor = prefs.tileTextColor,
                     live = allowLiveMotion,
                     editMode = editMode,
                     onPrevious = { graph.nowPlaying.previous() },
@@ -547,6 +558,7 @@ fun MetroStartTileView(
                     editMode = editMode,
                     fallbackCity = app.metro.phone.data.WeatherSource.sanitizeDisplayCity(prefs.weatherCity),
                     contentColor = contentColor,
+                    tileTextColor = prefs.tileTextColor,
                     live = allowLiveMotion,
                     tileSeed = tile.id,
                 )
@@ -1192,6 +1204,7 @@ private fun BoxScope.PeopleHubTileContent(
     contacts: List<ContactTileAvatar>,
     showPhotos: Boolean,
     contentColor: Color,
+    tileTextColor: TileTextColor,
     live: Boolean,
     tileSeed: String,
 ) {
@@ -1272,14 +1285,16 @@ private fun BoxScope.PeopleHubTileContent(
         }
     }
 
+    val labelColor = resolveTileContentColor(tileTextColor, Color.White)
+    val scrimEnd = if (tileTextColor == TileTextColor.BLACK) Color.White.copy(alpha = 0.68f) else Color.Black.copy(alpha = 0.52f)
     Box(
         Modifier
             .align(Alignment.BottomStart)
             .fillMaxWidth()
-            .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.52f))))
+            .background(Brush.verticalGradient(listOf(Color.Transparent, scrimEnd)))
             .padding(top = 12.dp),
     ) {
-        StandardTileBottomLabel("People".eraCase(LocalHeaderEra.current), Color.White, visible = true)
+        StandardTileBottomLabel("People".eraCase(LocalHeaderEra.current), labelColor, visible = true)
     }
 }
 
@@ -1291,6 +1306,7 @@ private fun BoxScope.PhotosLiveTileContent(
     rowSpan: Int,
     photos: List<Capture>,
     contentColor: Color,
+    tileTextColor: TileTextColor,
     live: Boolean,
     tileSeed: String,
 ) {
@@ -1390,14 +1406,16 @@ private fun BoxScope.PhotosLiveTileContent(
         },
     )
 
+    val labelColor = resolveTileContentColor(tileTextColor, Color.White)
+    val scrimEnd = if (tileTextColor == TileTextColor.BLACK) Color.White.copy(alpha = 0.72f) else Color.Black.copy(alpha = 0.58f)
     Box(
         Modifier
             .align(Alignment.BottomStart)
             .fillMaxWidth()
-            .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.58f))))
+            .background(Brush.verticalGradient(listOf(Color.Transparent, scrimEnd)))
             .padding(top = 14.dp),
     ) {
-        StandardTileBottomLabel("Photos".eraCase(LocalHeaderEra.current), Color.White, visible = true)
+        StandardTileBottomLabel("Photos".eraCase(LocalHeaderEra.current), labelColor, visible = true)
     }
 }
 
@@ -1411,6 +1429,7 @@ private fun BoxScope.MusicLiveTileContent(
     showAlbumArt: Boolean,
     marqueeEnabled: Boolean,
     contentColor: Color,
+    tileTextColor: TileTextColor,
     live: Boolean,
     editMode: Boolean,
     onPrevious: () -> Unit,
@@ -1435,6 +1454,7 @@ private fun BoxScope.MusicLiveTileContent(
 
     val renderArt = showAlbumArt && nowPlaying.art != null
     if (renderArt) {
+        val scrimBase = if (tileTextColor == TileTextColor.BLACK) Color.White else Color.Black
         Image(
             bitmap = nowPlaying.art!!,
             contentDescription = nowPlaying.title,
@@ -1446,15 +1466,15 @@ private fun BoxScope.MusicLiveTileContent(
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
-                        0f to Color.Black.copy(alpha = 0.34f),
-                        0.55f to Color.Black.copy(alpha = 0.50f),
-                        1f to Color.Black.copy(alpha = 0.74f),
+                        0f to scrimBase.copy(alpha = 0.34f),
+                        0.55f to scrimBase.copy(alpha = 0.50f),
+                        1f to scrimBase.copy(alpha = 0.74f),
                     ),
                 ),
         )
     }
 
-    val fg = if (renderArt) Color.White else contentColor
+    val fg = if (renderArt) resolveTileContentColor(tileTextColor, Color.White) else contentColor
     if (marqueeEnabled) {
         val artistUpper = nowPlaying.artist.ifEmpty { nowPlaying.appLabel }.eraCase(era)
         val driftRangePx = with(density) { 96.dp.toPx() }
@@ -1681,6 +1701,7 @@ private fun BoxScope.WeatherLiveTileContent(
     editMode: Boolean,
     fallbackCity: String,
     contentColor: Color,
+    tileTextColor: TileTextColor,
     live: Boolean,
     tileSeed: String,
 ) {
@@ -1722,8 +1743,11 @@ private fun BoxScope.WeatherLiveTileContent(
                 .fillMaxSize()
                 .background(Brush.verticalGradient(listOf(topTint, bottomTint))),
         )
+        if (tileTextColor == TileTextColor.BLACK) {
+            Box(Modifier.fillMaxSize().background(Color.White.copy(alpha = 0.45f)))
+        }
     }
-    val fg = if (allowAmbientBackdrop) Color.White else contentColor
+    val fg = if (allowAmbientBackdrop) resolveTileContentColor(tileTextColor, Color.White) else contentColor
 
     val tick = rememberOrganicTileTick(tileSeed, enabled = live, basePeriodMs = 6_000L)
     var manualFlipStep by remember(tileSeed) { mutableIntStateOf(0) }

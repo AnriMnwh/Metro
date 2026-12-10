@@ -3,6 +3,7 @@ package app.metro.launcher
 import android.app.Application
 import app.metro.core.system.DeviceProfileDetector
 import app.metro.core.system.MetroExperienceMode
+import app.metro.core.ui.TileTextColor
 import app.metro.launcher.data.prefs.metroDataStore
 import app.metro.launcher.system.MetroNotificationListener
 import app.metro.launcher.unified.UnifiedModeStore
@@ -95,6 +96,8 @@ class MetroApp : Application() {
     private val accentSyncMutex = Mutex()
     private var lastPhoneAccent: Int = 0
     private var lastHhAccent: Int = 0
+    private var lastPhoneTileTextColor: TileTextColor = TileTextColor.AUTO
+    private var lastHhTileTextColor: TileTextColor = TileTextColor.AUTO
     @Volatile
     private var accentSyncReady: Boolean = false
 
@@ -107,7 +110,8 @@ class MetroApp : Application() {
         appScope.launch {
             unifiedStore.loaded.first { it }
             pg.settings.loaded.first { it }
-            val initialHhAccent = graph.prefs.filterNotNull().first().accentArgb
+            val initialHhPrefs = graph.prefs.filterNotNull().first()
+            val initialHhAccent = initialHhPrefs.accentArgb
             val initialPhonePrefs = pg.settings.prefs.value
             val initialPhoneAccent = if (initialPhonePrefs.dynamicSystemAccent) {
                 getColor(android.R.color.system_accent1_500)
@@ -118,6 +122,8 @@ class MetroApp : Application() {
             accentSyncMutex.withLock {
                 lastPhoneAccent = initialPhoneAccent
                 lastHhAccent = initialHhAccent
+                lastPhoneTileTextColor = initialPhonePrefs.tileTextColor
+                lastHhTileTextColor = initialHhPrefs.tileTextColor
                 // On cold start, if dynamic system accent changed while Metro was stopped, sync it to Handheld.
                 if (unifiedStore.prefs.value.syncThemeAndWeather &&
                     initialPhonePrefs.dynamicSystemAccent &&
@@ -155,6 +161,34 @@ class MetroApp : Application() {
                         if (lastPhoneAccent != hhAccent) {
                             lastPhoneAccent = hhAccent
                             pg.settings.update { it.copy(accentArgb = hhAccent, dynamicSystemAccent = false) }
+                        }
+                    }
+                }
+            }
+
+            launch {
+                pg.settings.prefs.map { it.tileTextColor }.distinctUntilChanged().collect { phoneColor ->
+                    accentSyncMutex.withLock {
+                        if (phoneColor == lastPhoneTileTextColor) return@withLock
+                        lastPhoneTileTextColor = phoneColor
+                        if (!unifiedStore.prefs.value.syncThemeAndWeather) return@withLock
+                        if (lastHhTileTextColor != phoneColor) {
+                            lastHhTileTextColor = phoneColor
+                            graph.settings.update { it.copy(tileTextColor = phoneColor) }
+                        }
+                    }
+                }
+            }
+
+            launch {
+                graph.prefs.filterNotNull().map { it.tileTextColor }.distinctUntilChanged().collect { hhColor ->
+                    accentSyncMutex.withLock {
+                        if (hhColor == lastHhTileTextColor) return@withLock
+                        lastHhTileTextColor = hhColor
+                        if (!unifiedStore.prefs.value.syncThemeAndWeather) return@withLock
+                        if (lastPhoneTileTextColor != hhColor) {
+                            lastPhoneTileTextColor = hhColor
+                            pg.settings.update { it.copy(tileTextColor = hhColor) }
                         }
                     }
                 }

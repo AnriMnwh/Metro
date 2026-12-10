@@ -20,7 +20,10 @@ import app.metro.launcher.ui.dashboard.FeedGate
 import app.metro.launcher.ui.dashboard.FeedGateEffect
 import app.metro.launcher.ui.dashboard.OnlineTail
 import app.metro.launcher.ui.dashboard.rememberFeedImage
+import app.metro.core.ui.TileTextColor
+import app.metro.core.ui.resolveTileContentColor
 import app.metro.launcher.ui.components.contentOnAccent
+import app.metro.launcher.ui.components.tileContentColor
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.produceState
@@ -75,6 +78,7 @@ import app.metro.launcher.ui.dashboard.panePlace
 import app.metro.launcher.ui.dashboard.paneItem
 import app.metro.launcher.ui.dashboard.rememberEntrance
 import app.metro.launcher.ui.theme.LocalAccent
+import app.metro.launcher.ui.theme.LocalTileTextColor
 import app.metro.launcher.ui.theme.Metro
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -438,19 +442,22 @@ private fun NowPlayingSection(block: NowPlayingBlock, x: Dp, graph: AppGraph, ho
                 onX = { source.playPause() },
             ) {
                 val accent = LocalAccent.current
+                val textMode = LocalTileTextColor.current
+                val stripTitleColor = resolveTileContentColor(textMode, Metro.Colors.TextPrimary)
+                val stripSubColor = if (textMode == TileTextColor.BLACK) androidx.compose.ui.graphics.Color(0xCC000000) else Metro.Colors.TextSecondary
                 Box(Modifier.size(d.NowPlayingStrip).background(accent), contentAlignment = Alignment.Center) {
                     Image(
                         imageVector = if (np.playing) MetroIcons.Pause else MetroIcons.Play,
                         contentDescription = null,
-                        colorFilter = ColorFilter.tint(contentOnAccent(accent)),
+                        colorFilter = ColorFilter.tint(tileContentColor(accent)),
                         modifier = Modifier.size(d.CategoryIcon),
                     )
                 }
                 Column(Modifier.weight(1f).padding(horizontal = d.TileLabelStart)) {
-                    BasicText(np.title, style = Metro.Type.ListTitle, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
+                    BasicText(np.title, style = Metro.Type.ListTitle.copy(color = stripTitleColor), maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis)
                     BasicText(
                         np.artist.ifBlank { np.appLabel },
-                        style = Metro.Type.ListSubLine, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis,
+                        style = Metro.Type.ListSubLine.copy(color = stripSubColor), maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis,
                     )
                 }
             }
