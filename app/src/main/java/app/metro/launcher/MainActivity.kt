@@ -332,11 +332,27 @@ class MainActivity : ComponentActivity() {
         whenDashboardDrawn { markFullyDrawnOnce() }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                graph.guide.launcherRequests.collect {
-                    if (activeSurface == ActiveSurface.HANDHELD_DASHBOARD) {
-                        burnIn?.poke()
-                        nav.activeLiveHub = null
-                        nav.dispatch(NavEvent.Open(Overlay.Guide))
+                launch {
+                    graph.guide.launcherRequests.collect {
+                        if (activeSurface == ActiveSurface.HANDHELD_DASHBOARD) {
+                            burnIn?.poke()
+                            nav.activeLiveHub = null
+                            nav.dispatch(NavEvent.Open(Overlay.Guide))
+                        }
+                    }
+                }
+                launch {
+                    graph.guide.launcherSwitcherRequests.collect {
+                        if (activeSurface == ActiveSurface.HANDHELD_DASHBOARD) {
+                            burnIn?.poke()
+                            nav.activeLiveHub = null
+                            val top = nav.state.value.overlays.lastOrNull()
+                            when (top) {
+                                Overlay.Setup -> Unit
+                                Overlay.AppSwitcher -> nav.dispatch(NavEvent.CloseOverlay)
+                                else -> nav.dispatch(NavEvent.Open(Overlay.AppSwitcher))
+                            }
+                        }
                     }
                 }
             }
@@ -440,6 +456,9 @@ class MainActivity : ComponentActivity() {
 
             // Dynamically switch orientation & system bars between Phone Start and landscape Handheld Dashboard.
             LaunchedEffect(surface) {
+                if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                    graph.guide.setLauncherResumed(surface == ActiveSurface.HANDHELD_DASHBOARD)
+                }
                 when (surface) {
                     ActiveSurface.HANDHELD_DASHBOARD -> {
                         requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
@@ -1261,7 +1280,11 @@ class NavModel : ViewModel() {
         _state.update { s ->
             val next = reduce(s, event)
             val setupLost = Overlay.Setup in s.overlays && Overlay.Setup !in next.overlays
-            if (event is NavEvent.HomePressed && setupLost && next.effect == null) next.copy(overlays = listOf(Overlay.Setup)) else next
+            if (event is NavEvent.HomePressed && setupLost) {
+                next.copy(overlays = listOf(Overlay.Setup), effect = null)
+            } else {
+                next
+            }
         }
     }
 }

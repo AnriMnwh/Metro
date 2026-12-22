@@ -65,6 +65,7 @@ import app.metro.launcher.ui.guide.SettingsPage
 import app.metro.launcher.ui.guide.SetupWizard
 import app.metro.launcher.ui.online.LanSetupScreen
 import app.metro.launcher.ui.snap.SnapPicker
+import app.metro.launcher.ui.switcher.AppSwitcherOverlay
 import app.metro.launcher.ui.theme.Metro
 import java.io.File
 import kotlinx.coroutines.delay
@@ -127,7 +128,11 @@ fun MetroRoot(
     val effect by remember(nav) { derivedStateOf { nav.value.effect } }
     LaunchedEffect(effect) {
         if (effect == NavEffect.LaunchPreviousApp) {
-            launchPreviousApp(graph, context)
+            if (prefs().doubleHomeOpensSwitcher) {
+                emit(NavEvent.Open(Overlay.AppSwitcher))
+            } else {
+                launchPreviousApp(graph, context)
+            }
             emit(NavEvent.EffectConsumed)
         }
     }
@@ -312,6 +317,7 @@ private fun OverlayContent(overlay: Overlay, visible: Boolean, isTop: Boolean, o
             SetupWizard(onEvent)
         }
         Overlay.SnapPicker -> SnapPicker(visible, onEvent)
+        Overlay.AppSwitcher -> AppSwitcherOverlay(visible, onEvent)
     }
 }
 

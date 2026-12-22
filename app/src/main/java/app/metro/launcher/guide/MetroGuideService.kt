@@ -20,8 +20,12 @@ import app.metro.launcher.core.Feature
 import app.metro.launcher.core.GUIDE_LONG_PRESS_MS
 import app.metro.launcher.core.GuideHold
 import app.metro.launcher.core.HoldOut
+import app.metro.launcher.core.SWITCHER_LONG_PRESS_MS
+import app.metro.launcher.core.SwitcherTrigger
 import app.metro.launcher.core.effectiveGuideTrigger
+import app.metro.launcher.core.effectiveSwitcherTrigger
 import app.metro.launcher.core.isOn
+import app.metro.launcher.core.triggersConflict
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -36,7 +40,8 @@ import java.io.PrintWriter
 
 /**
  * Feature [Feature.IN_GAME_GUIDE]: holding the configured controller button(s) on a real pad over a game opens the
- * Guide in an overlay, and (when enabled on non-RP6 devices) optionally opens Metro when a controller connects.
+ * Guide or the Hero Deck App switcher in an overlay, and (when enabled on non-RP6 devices) optionally opens Metro
+ * when a controller connects.
  * The service only observes keys: [onKeyEvent] returns false for every key, so the game still gets the buttons, and
  * Home is left to the system. It asks for no accessibility events and reads no window content.
  */
@@ -47,7 +52,9 @@ class MetroGuideService : AccessibilityService() {
     private val inputManager by lazy { getSystemService(InputManager::class.java) }
     private val handler = Handler(Looper.getMainLooper())
     private val hold = GuideHold()
+    private val switcherHold = GuideHold()
     private val longPress = Runnable { onLongPress() }
+    private val switcherLongPress = Runnable { onSwitcherLongPress() }
 
     /** deviceId → real gamepad. Device ids are never reused, so entries never go stale. Main thread only. */
     private val pads = SparseBooleanArray()
@@ -76,10 +83,11 @@ class MetroGuideService : AccessibilityService() {
 
     private val scopeLazy = lazy { CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate) }
     private val overlayLazy = lazy { GuideOverlay(this, graph!!, scopeLazy.value) }
-    private val inGameLazy = lazy { InGameActionsImpl(this, overlayLazy.value, graph!!, scopeLazy.value).actions }
+    private val inGameImplLazy = lazy { InGameActionsImpl(this, overlayLazy.value, graph!!, scopeLazy.value) }
     private val overlay: GuideOverlay? get() = if (overlayLazy.isInitialized()) overlayLazy.value else null
 
     private var pressDownMs = -1L
+    private var switcherPressDownMs = -1L
     private val stats = FilterStats()
 
     override fun onServiceConnected() {
@@ -105,15 +113,31 @@ class MetroGuideService : AccessibilityService() {
         val graph = graph ?: return false
         val prefs = graph.prefs.value
         if (prefs?.internalTools == true) stats.key(SystemClock.uptimeMillis() - event.eventTime)
-        if (prefs?.isOn(Feature.IN_GAME_GUIDE) != true) return false
+        if (prefs?.isOn(Feature.IN_GAME_GUIDE) != true) {
+            hold.reset()
+            switcherHold.reset()
+            handler.removeCallbacks(longPress)
+            handler.removeCallbacks(switcherLongPress)
+            return false
+        }
+        if (event.action != KeyEvent.ACTION_DOWN && event.action != KeyEvent.ACTION_UP) return false
+
         val triggerKeys = prefs.effectiveGuideTrigger(graph.isRp6).keys
-        val inTrigger = event.keyCode in triggerKeys
+        val switcherTrigger = prefs.effectiveSwitcherTrigger(graph.isRp6)
+        val switcherKeys = if (switcherTrigger == SwitcherTrigger.OFF || triggersConflict(triggerKeys, switcherTrigger.keys)) {
+            emptySet()
+        } else {
+            switcherTrigger.keys
+        }
+
+        val inGuide = event.keyCode in triggerKeys
+        val inSwitcher = event.keyCode in switcherKeys
         val down = event.action == KeyEvent.ACTION_DOWN
-        // Only a trigger key DOWN can arm, so only it pays for the device, keyguard and power queries.
-        val armable = inTrigger && down && event.repeatCount == 0
-        val fromPad = inTrigger && isRealPad(event)
-        val active = armable && fromPad && prefs.isOn(Feature.IN_GAME_GUIDE) && canShow()
-        when (hold.onKey(event.keyCode, down, event.repeatCount, fromPad, active, triggerKeys)) {
+        val fromPad = (inGuide || inSwitcher) && isRealPad(event)
+        // Only a trigger key DOWN can arm, so only it pays for keyguard and power queries.
+        val screenReady = down && event.repeatCount == 0 && fromPad && canShow()
+
+        when (hold.onKey(event.keyCode, down, event.repeatCount, inGuide && fromPad, inGuide && screenReady, triggerKeys)) {
             HoldOut.NONE -> Unit
             HoldOut.ARM -> {
                 pressDownMs = event.downTime
@@ -121,6 +145,25 @@ class MetroGuideService : AccessibilityService() {
                 handler.postAtTime(longPress, event.downTime + GUIDE_LONG_PRESS_MS)
             }
             HoldOut.DISARM -> handler.removeCallbacks(longPress)
+        }
+
+        if (switcherKeys.isNotEmpty()) {
+            when (
+                switcherHold.onKey(
+                    event.keyCode, down, event.repeatCount, inSwitcher && fromPad, inSwitcher && screenReady, switcherKeys,
+                )
+            ) {
+                HoldOut.NONE -> Unit
+                HoldOut.ARM -> {
+                    switcherPressDownMs = event.downTime
+                    handler.removeCallbacks(switcherLongPress)
+                    handler.postAtTime(switcherLongPress, event.downTime + SWITCHER_LONG_PRESS_MS)
+                }
+                HoldOut.DISARM -> handler.removeCallbacks(switcherLongPress)
+            }
+        } else {
+            switcherHold.reset()
+            handler.removeCallbacks(switcherLongPress)
         }
         return false
     }
@@ -143,6 +186,9 @@ class MetroGuideService : AccessibilityService() {
     private fun onLongPress() {
         val graph = graph ?: return
         if (!hold.onTimer(graph.prefs.value?.isOn(Feature.IN_GAME_GUIDE) == true && canShow())) return
+        // Cancel any in-flight switcher timer so a second overlay never hijacks this one.
+        switcherHold.reset()
+        handler.removeCallbacks(switcherLongPress)
         stats.hold()
         val firedMs = SystemClock.uptimeMillis()
         val guide = graph.guide
@@ -152,7 +198,42 @@ class MetroGuideService : AccessibilityService() {
             return
         }
         val overlay = overlayLazy.value
-        if (overlay.isOpen) overlay.close() else overlay.open(inGameLazy.value, OpenTiming(pressDownMs, firedMs))
+        val impl = inGameImplLazy.value
+        when {
+            overlay.isOpen && overlay.mode == OverlayMode.GUIDE -> overlay.close()
+            overlay.isOpen -> overlay.setMode(OverlayMode.GUIDE)
+            else -> overlay.open(OverlayMode.GUIDE, impl.actions, impl.switcherActions, OpenTiming(pressDownMs, firedMs))
+        }
+    }
+
+    private fun onSwitcherLongPress() {
+        val graph = graph ?: return
+        val prefs = graph.prefs.value
+        val guideKeys = prefs?.effectiveGuideTrigger(graph.isRp6)?.keys.orEmpty()
+        val switcher = prefs?.effectiveSwitcherTrigger(graph.isRp6) ?: SwitcherTrigger.OFF
+        val triggerOn = prefs?.isOn(Feature.IN_GAME_GUIDE) == true &&
+            switcher != SwitcherTrigger.OFF && !triggersConflict(guideKeys, switcher.keys)
+        if (!switcherHold.onTimer(triggerOn && canShow())) return
+        // Cancel any in-flight guide timer so the Guide never hijacks the newly opened switcher.
+        hold.reset()
+        handler.removeCallbacks(longPress)
+        stats.hold()
+        val firedMs = SystemClock.uptimeMillis()
+        val guide = graph.guide
+        if (guide.launcherResumed) {
+            overlay?.close()
+            guide.requestLauncherSwitcher()
+            return
+        }
+        val overlay = overlayLazy.value
+        val impl = inGameImplLazy.value
+        when {
+            overlay.isOpen && overlay.mode == OverlayMode.SWITCHER -> overlay.close()
+            overlay.isOpen -> overlay.setMode(OverlayMode.SWITCHER)
+            else -> overlay.open(
+                OverlayMode.SWITCHER, impl.actions, impl.switcherActions, OpenTiming(switcherPressDownMs, firedMs),
+            )
+        }
     }
 
     override fun onUnbind(intent: Intent?): Boolean {
@@ -179,14 +260,16 @@ class MetroGuideService : AccessibilityService() {
         controllerWatchJob = null
         setControllerListener(false)
         hold.reset()
+        switcherHold.reset()
         handler.removeCallbacks(longPress)
+        handler.removeCallbacks(switcherLongPress)
         overlay?.close()
     }
 
     /** `dumpsys activity service app.metro.launcher/.guide.MetroGuideService`; key stats need internal tools on. */
     override fun dump(fd: FileDescriptor?, writer: PrintWriter, args: Array<out String>?) {
         stats.dump(writer)
-        writer.println("overlay_open=${overlay?.isOpen == true}")
+        writer.println("overlay_open=${overlay?.isOpen == true} mode=${overlay?.mode}")
     }
 
     companion object {

@@ -73,6 +73,33 @@ class MetroApp : Application() {
         }
     }
 
+    /**
+     * Synchronous fast-path for callers that want persisted lock state on frame 0 when [phoneGraph] layouts are
+     * already loaded; returns null if disk load has not finished yet.
+     */
+    fun lockedSnapshotIfReady(): Pair<Set<app.metro.launcher.core.AppKey>, Set<String>>? {
+        if (!isPhoneGraphInitialized) return null
+        val pg = phoneGraph
+        if (!pg.layouts.loaded.value) return null
+        val cover = pg.layouts.coverTiles.value
+        val inner = pg.layouts.innerTiles.value
+        return app.metro.phone.data.StartLayoutStore.lockedAppKeysFor(cover, inner) to
+            app.metro.phone.data.StartLayoutStore.lockedPackagesFor(cover, inner)
+    }
+
+    /**
+     * Reads the persisted biometric-locked app keys and packages. Ensures [phoneGraph] layout prefs have loaded when
+     * invoked from a service-only process (e.g. the in-game App switcher) so locked apps can never be bypassed.
+     */
+    suspend fun lockedSnapshot(): Pair<Set<app.metro.launcher.core.AppKey>, Set<String>> {
+        val pg = phoneGraph
+        pg.layouts.loaded.first { it }
+        val cover = pg.layouts.coverTiles.value
+        val inner = pg.layouts.innerTiles.value
+        return app.metro.phone.data.StartLayoutStore.lockedAppKeysFor(cover, inner) to
+            app.metro.phone.data.StartLayoutStore.lockedPackagesFor(cover, inner)
+    }
+
     override fun onCreate() {
         super.onCreate()
         unifiedStore = UnifiedModeStore(metroDataStore, appScope)

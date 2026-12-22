@@ -12,6 +12,7 @@ import android.os.StatFs
 import android.os.storage.StorageManager
 import android.provider.Settings
 import app.metro.launcher.core.ForegroundSession
+import app.metro.launcher.core.RecentAppRecord
 import app.metro.launcher.core.StorageInfo
 import app.metro.launcher.core.UsageEvt
 import app.metro.launcher.core.UsageKind
@@ -43,6 +44,37 @@ class AndroidUsageSource(private val context: Context) : UsageSource {
                 // The previous app almost always ran minutes ago: scan the short window first, the day only as a fallback.
                 lastResumed(launchable, now, SHORT_WINDOW_MS) ?: lastResumed(launchable, now, DAY_MS)
             }.getOrNull()
+        }
+    }
+
+    override suspend fun recentForegroundApps(excludingPackage: String, limit: Int): List<RecentAppRecord> {
+        if (!hasAccess || limit <= 0) return emptyList()
+        return withContext(Dispatchers.IO) {
+            runCatching {
+                val launchable = launchablePackages(excludingPackage)
+                val now = System.currentTimeMillis()
+                val events = context.getSystemService(UsageStatsManager::class.java).queryEvents(now - DAY_MS, now)
+                    ?: return@runCatching emptyList()
+                val latest = HashMap<String, Long>()
+                val e = UsageEvents.Event()
+                while (events.hasNextEvent()) {
+                    events.getNextEvent(e)
+                    val pkg = e.packageName
+                    if (e.eventType == UsageEvents.Event.ACTIVITY_RESUMED && pkg != null && pkg in launchable) {
+                        val prev = latest[pkg]
+                        if (prev == null || e.timeStamp > prev) latest[pkg] = e.timeStamp
+                    }
+                }
+                val pm = context.packageManager
+                latest.entries
+                    .sortedByDescending { it.value }
+                    .take(limit)
+                    .map { (pkg, atMs) ->
+                        val label = runCatching { pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString() }
+                            .getOrDefault(pkg)
+                        RecentAppRecord(packageName = pkg, lastUsedMs = atMs, label = label)
+                    }
+            }.getOrDefault(emptyList())
         }
     }
 

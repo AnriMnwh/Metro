@@ -40,11 +40,12 @@ class InGameActions(
     val close: () -> Unit,
     val leave: (() -> Unit) -> Unit,
     val snap: ((AppKey) -> Unit)? = null,
+    val openSwitcher: (() -> Unit)? = null,
 )
 
 /**
- * Quick settings over a running game: the in-game extras (Home, Close game, Screenshot, playtime) above the shared
- * [GuideContent]. Lives in the overlay window, so it never captures or restores launcher focus. B or the scrim →
+ * Quick settings over a running game: the in-game extras (Home, Switch app, Close game, Screenshot, playtime) above the
+ * shared [GuideContent]. Lives in the overlay window, so it never captures or restores launcher focus. B or the scrim →
  * [InGameActions.close] (on the Close game confirmation page, back to the main page instead).
  */
 @Composable
@@ -109,6 +110,9 @@ fun InGameGuide(session: ForegroundSession?, usageAccess: Boolean, canClose: Boo
                     }
                 }
                 FlyoutNote(playtimeText(now - session.sinceMs))
+            }
+            actions.openSwitcher?.let { open ->
+                FlyoutItem(MetroIcons.Switcher, "Switch app") { open() }
             }
             FlyoutItem(MetroIcons.Home, "Home") { actions.home() }
             if (session != null && usageAccess && canClose) {

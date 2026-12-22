@@ -67,6 +67,13 @@ class AndroidGuideService(context: Context, private val pserver: PServer) : Guid
         requests.tryEmit(Unit)
     }
 
+    private val switcherRequests = MutableSharedFlow<Unit>(extraBufferCapacity = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST)
+    override val launcherSwitcherRequests: SharedFlow<Unit> = switcherRequests.asSharedFlow()
+
+    override fun requestLauncherSwitcher() {
+        switcherRequests.tryEmit(Unit)
+    }
+
     override suspend fun canCloseApps(): Boolean = pserver.exec(PerfCommands.PROBE).isSuccess
 
     /**

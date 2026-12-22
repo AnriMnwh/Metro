@@ -56,6 +56,8 @@ data class LauncherPrefs(
     val internalTools: Boolean = false,
     val keyOverlay: Boolean = false,
     val guideTrigger: GuideTrigger? = null,
+    val switcherTrigger: SwitcherTrigger? = null,
+    val doubleHomeOpensSwitcher: Boolean = true,
     val autoOpenOnController: Boolean = false,
     val storeApps: Set<String> = emptySet(),
 )

@@ -111,6 +111,9 @@ interface UsageSource {
 
     /** The app in front now (never Metro, a launcher or Recents) and when its current session began; null without access or when nothing is in front. */
     suspend fun foregroundSession(): ForegroundSession?
+
+    /** Launchable non-HOME apps resumed recently, newest first; empty without usage access. */
+    suspend fun recentForegroundApps(excludingPackage: String, limit: Int = 12): List<RecentAppRecord> = emptyList()
 }
 
 interface NotificationCenter {

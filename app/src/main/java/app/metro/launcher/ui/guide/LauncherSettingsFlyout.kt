@@ -68,8 +68,10 @@ import app.metro.launcher.core.BackdropStore
 import app.metro.launcher.core.ContentSource
 import app.metro.launcher.core.Feature
 import app.metro.launcher.core.GuideTrigger
+import app.metro.launcher.core.SwitcherTrigger
 import app.metro.launcher.core.isOn
 import app.metro.launcher.core.effectiveGuideTrigger
+import app.metro.launcher.core.effectiveSwitcherTrigger
 import app.metro.launcher.core.LauncherPrefs
 import app.metro.launcher.core.LocalAppGraph
 import app.metro.launcher.core.NavEvent
@@ -405,16 +407,13 @@ private fun MainPage(
         }
     }
 
-    val inGameGuideOn = prefs.isOn(Feature.IN_GAME_GUIDE)
-    if (inGameGuideOn || !graph.isRp6) {
-        FlyoutSection("Controller")
-        ControllerSettingsRows(prefs, graph.isRp6, update)
-        if (!graph.isRp6 && prefs.autoOpenOnController && !guideEnabled) {
-            FlyoutItem(MetroIcons.Gamepad, "Enable accessibility service", "Needed to detect controllers in the background") {
-                graph.guide.openSettings()
-            }
-            FlyoutNote(RESTRICTED_SETTINGS_NOTE)
+    FlyoutSection("Controller")
+    ControllerSettingsRows(prefs, graph.isRp6, update)
+    if (!graph.isRp6 && prefs.autoOpenOnController && !guideEnabled) {
+        FlyoutItem(MetroIcons.Gamepad, "Enable accessibility service", "Needed to detect controllers in the background") {
+            graph.guide.openSettings()
         }
+        FlyoutNote(RESTRICTED_SETTINGS_NOTE)
     }
 
     FlyoutSection("System")
@@ -729,15 +728,42 @@ internal fun ControllerSettingsRows(
     onUpdate: ((LauncherPrefs) -> LauncherPrefs) -> Unit,
 ) {
     if (prefs.isOn(Feature.IN_GAME_GUIDE)) {
+        val currentGuide = prefs.effectiveGuideTrigger(isRp6)
         val triggerOptions = remember(isRp6) {
             GuideTrigger.entries.filter { isRp6 || it != GuideTrigger.M2 }.map { it to it.label }
         }
         FlyoutChoice(
             label = "Hold for Quick settings",
             options = triggerOptions,
-            selected = prefs.effectiveGuideTrigger(isRp6),
-        ) { chosen -> onUpdate { it.copy(guideTrigger = chosen) } }
+            selected = currentGuide,
+        ) { chosen ->
+            onUpdate { prev ->
+                val resetSwitcher = prev.switcherTrigger != null &&
+                    app.metro.launcher.core.triggersConflict(chosen.keys, prev.switcherTrigger.keys)
+                prev.copy(
+                    guideTrigger = chosen,
+                    switcherTrigger = if (resetSwitcher) null else prev.switcherTrigger,
+                )
+            }
+        }
+
+        val switcherOptions = remember(isRp6, currentGuide) {
+            SwitcherTrigger.entries
+                .filter { isRp6 || it != SwitcherTrigger.M2 }
+                .filter { it == SwitcherTrigger.OFF || !app.metro.launcher.core.triggersConflict(currentGuide.keys, it.keys) }
+                .map { it to it.label }
+        }
+        FlyoutChoice(
+            label = "Hold for App switcher",
+            options = switcherOptions,
+            selected = prefs.effectiveSwitcherTrigger(isRp6),
+        ) { chosen -> onUpdate { it.copy(switcherTrigger = chosen) } }
     }
+    FlyoutToggle(
+        label = "Double-press Home switcher",
+        checked = prefs.doubleHomeOpensSwitcher,
+        summary = "Open the App switcher on double-press Home instead of jumping straight to the previous app.",
+    ) { on -> onUpdate { it.copy(doubleHomeOpensSwitcher = on) } }
     if (!isRp6) {
         FlyoutToggle(
             label = "Auto-open on controller",

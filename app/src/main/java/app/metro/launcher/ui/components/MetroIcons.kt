@@ -150,6 +150,15 @@ object MetroIcons {
     val Snap: ImageVector by lazy {
         icon("Snap") { line("M3.5 5h17v14h-17z M14 5v14 M6.5 9h4 M6.5 12.5h4") }
     }
+    val Switcher: ImageVector by lazy {
+        icon("Switcher") { line("M6.5 6h11v12h-11z M3 8.5v7 M21 8.5v7") }
+    }
+    val Back: ImageVector by lazy {
+        icon("Back") { line("M19 12H5 M11 6l-6 6 6 6") }
+    }
+    val Lock: ImageVector by lazy {
+        icon("Lock") { line("M6 11h12v9H6z M8.5 11V8a3.5 3.5 0 0 1 7 0v3") }
+    }
 }
 
 private const val EYE = "M2 12C4.5 7.5 8 5 12 5s7.5 2.5 10 7C19.5 16.5 16 19 12 19S4.5 16.5 2 12z"

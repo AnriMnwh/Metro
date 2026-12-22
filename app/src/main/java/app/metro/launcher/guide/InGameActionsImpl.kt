@@ -2,16 +2,19 @@ package app.metro.launcher.guide
 
 import android.accessibilityservice.AccessibilityService
 import android.content.ContentValues
+import android.content.Intent
 import android.graphics.Bitmap
 import android.os.Environment
 import android.provider.MediaStore
 import android.util.Log
 import android.view.Display
 import android.widget.Toast
-import app.metro.launcher.core.AppKey
 import app.metro.launcher.core.AppGraph
+import app.metro.launcher.core.AppKey
 import app.metro.launcher.core.ForegroundSession
+import app.metro.launcher.core.SwitcherCard
 import app.metro.launcher.ui.guide.InGameActions
+import app.metro.launcher.ui.switcher.SwitcherActions
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -23,8 +26,9 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * What the in-game Guide's own rows do. Every action removes the overlay first, so nothing of Metro's is on screen
- * when the system acts (Home, the force-stop, the screenshot) or another screen opens. Main thread only.
+ * What the in-game Guide and Hero Deck App switcher rows do. Every action that leaves the overlay removes it first, so
+ * nothing of Metro's is on screen when the system acts (Home, force-stop, screenshot, app launch) or another screen
+ * opens. Main thread only.
  */
 internal class InGameActionsImpl(
     private val service: AccessibilityService,
@@ -39,11 +43,117 @@ internal class InGameActionsImpl(
         close = overlay::close,
         leave = ::leave,
         snap = ::snap,
+        openSwitcher = { overlay.setMode(OverlayMode.SWITCHER) },
+    )
+
+    val switcherActions = SwitcherActions(
+        onSwitch = ::switchToCard,
+        onSnap = ::snapCard,
+        onCloseApp = ::closeCard,
+        onHome = ::home,
+        onQuickSettings = { overlay.setMode(OverlayMode.GUIDE) },
+        onAllowUsageAccess = { leave { graph.usage.openAccessSettings() } },
+        onDismiss = overlay::close,
     )
 
     private fun home() {
         service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME)
         overlay.close()
+    }
+
+    private fun switchToCard(card: SwitcherCard) {
+        if (!card.isActive && (!overlay.locksReady || overlay.isLocked(card))) {
+            toast("Unlock ${card.label} in Metro first")
+            return
+        }
+        overlay.close()
+        if (card.isActive) return
+        val entry = card.entry
+        if (entry != null) {
+            if (graph.apps.launch(entry.key)) return
+            // Never fall back to launching the bare emulator menu if a ROM launch fails.
+            if (entry.rom != null) {
+                toast("Couldn't open ${card.label}")
+                return
+            }
+        }
+        val pkg = card.packageName.takeIf { it.isNotBlank() } ?: return
+        val intent = service.packageManager.getLaunchIntentForPackage(pkg) ?: run {
+            toast("Couldn't open ${card.label}")
+            return
+        }
+        val started = runCatching {
+            service.startActivity(
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT),
+            )
+            true
+        }.getOrDefault(false)
+        if (!started) toast("Couldn't open ${card.label}")
+    }
+
+    private fun snapCard(card: SwitcherCard) {
+        if (!card.isActive && (!overlay.locksReady || overlay.isLocked(card))) {
+            toast("Unlock ${card.label} in Metro first")
+            return
+        }
+        if (card.entry?.rom != null) {
+            toast("${card.label} can't open side by side")
+            return
+        }
+        val currentPkg = overlay.currentSession?.packageName
+        if (currentPkg == null) {
+            toast("Open an app first to use side by side")
+            return
+        }
+        if (card.packageName == currentPkg) {
+            toast("Pick another app to open side by side")
+            return
+        }
+        val apps = graph.apps.apps.value
+        val sideKey = card.entry?.key
+            ?: apps.firstOrNull { it.rom == null && it.packageName == card.packageName }?.key
+        if (sideKey == null) {
+            toast("${card.label} can't open side by side")
+            return
+        }
+        val mainKey = apps.firstOrNull { it.rom == null && it.packageName == currentPkg }?.key
+        if (mainKey == null) {
+            toast("Current app can't open side by side")
+            return
+        }
+        overlay.close()
+        scope.launch {
+            if (!graph.snap.snap(sideKey, mainKey)) toast("Couldn't open ${card.label} side by side")
+        }
+    }
+
+    private fun closeCard(card: SwitcherCard) {
+        if (!card.canClose) return
+        if (!card.isActive && (!overlay.locksReady || overlay.isLocked(card))) {
+            toast("Unlock ${card.label} in Metro first")
+            return
+        }
+        val pkg = card.packageName
+        if (pkg.isBlank()) return
+        // Launch on the service scope (NOT Compose's rememberCoroutineScope) so closing the overlay never cancels force-stop.
+        scope.launch {
+            val liveFrontPkg = if (graph.usage.hasAccess) graph.usage.foregroundSession()?.packageName else null
+            val closingActive = card.isActive || liveFrontPkg == pkg || overlay.currentSession?.packageName == pkg
+            if (closingActive) {
+                overlay.close()
+                if (liveFrontPkg == null || liveFrontPkg == pkg) {
+                    service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME)
+                    delay(CLOSE_GAME_DELAY_MS)
+                }
+            }
+            val closed = graph.guide.closeApp(pkg)
+            if (closed) {
+                graph.roms.markEnded(pkg)
+                if (!closingActive) overlay.markCardRemoved(card.id, pkg)
+            } else {
+                toast("Couldn't close ${card.label}")
+            }
+        }
     }
 
     /**

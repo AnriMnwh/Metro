@@ -14,6 +14,8 @@ interface GuideService {
     fun setLauncherResumed(resumed: Boolean)          // MainActivity onResume/onPause
     val launcherRequests: SharedFlow<Unit>            // extraBufferCapacity 1, DROP_OLDEST
     fun requestLauncherGuide()
+    val launcherSwitcherRequests: SharedFlow<Unit>    // extraBufferCapacity 1, DROP_OLDEST
+    fun requestLauncherSwitcher()
     suspend fun canCloseApps(): Boolean               // PServer reachable
     suspend fun closeApp(packageName: String): Boolean // validated root force-stop; false if rejected or failed
 }

@@ -71,6 +71,8 @@ class StartLayoutStore(
     @Volatile private var loadedFromDisk = false
     @Volatile private var coverExistsOnDisk = false
     @Volatile private var innerExistsOnDisk = false
+    private val _loaded = MutableStateFlow(false)
+    val loaded: StateFlow<Boolean> = _loaded.asStateFlow()
 
     init {
         scope.launch(Dispatchers.IO) {
@@ -98,6 +100,7 @@ class StartLayoutStore(
                     _snapshots.value = decodeSnapshots(snapRaw)
                 }
                 loadedFromDisk = true
+                _loaded.value = true
             }
         }
     }
@@ -121,6 +124,7 @@ class StartLayoutStore(
                         innerExistsOnDisk = _innerTiles.value.isNotEmpty()
                     }
                     loadedFromDisk = true
+                    _loaded.value = true
                 }
                 if (!coverExistsOnDisk && _coverTiles.value.isEmpty()) {
                     val seededCover = buildStarterLayout(installedApps, wideInner = false)

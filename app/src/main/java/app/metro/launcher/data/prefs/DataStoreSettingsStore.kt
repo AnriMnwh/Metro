@@ -14,6 +14,7 @@ import app.metro.launcher.core.GuideTrigger
 import app.metro.launcher.core.InGameMode
 import app.metro.launcher.core.LauncherPrefs
 import app.metro.launcher.core.SettingsStore
+import app.metro.launcher.core.SwitcherTrigger
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -47,6 +48,8 @@ class DataStoreSettingsStore(private val store: DataStore<Preferences>, scope: C
     private val internalTools = booleanPreferencesKey("internal_tools")
     private val keyOverlay = booleanPreferencesKey("key_overlay")
     private val guideTriggerKey = stringPreferencesKey("guide_trigger")
+    private val switcherTriggerKey = stringPreferencesKey("switcher_trigger")
+    private val doubleHomeOpensSwitcherKey = booleanPreferencesKey("double_home_opens_switcher")
     private val autoOpenOnControllerKey = booleanPreferencesKey("auto_open_on_controller")
     private val storeAppsKey = stringSetPreferencesKey("store_apps")
 
@@ -86,6 +89,11 @@ class DataStoreSettingsStore(private val store: DataStore<Preferences>, scope: C
                 val trigger = n.guideTrigger
                 if (trigger == null) p.remove(guideTriggerKey) else p[guideTriggerKey] = trigger.name
             }
+            if (n.switcherTrigger != old.switcherTrigger) {
+                val trigger = n.switcherTrigger
+                if (trigger == null) p.remove(switcherTriggerKey) else p[switcherTriggerKey] = trigger.name
+            }
+            put(doubleHomeOpensSwitcherKey, old.doubleHomeOpensSwitcher, n.doubleHomeOpensSwitcher)
             put(autoOpenOnControllerKey, old.autoOpenOnController, n.autoOpenOnController)
             put(storeAppsKey, old.storeApps, n.storeApps)
         }
@@ -134,6 +142,8 @@ class DataStoreSettingsStore(private val store: DataStore<Preferences>, scope: C
             internalTools = p[internalTools] ?: d.internalTools,
             keyOverlay = p[keyOverlay] ?: d.keyOverlay,
             guideTrigger = p[guideTriggerKey]?.let { s -> GuideTrigger.entries.firstOrNull { it.name == s } } ?: d.guideTrigger,
+            switcherTrigger = p[switcherTriggerKey]?.let { s -> SwitcherTrigger.entries.firstOrNull { it.name == s } } ?: d.switcherTrigger,
+            doubleHomeOpensSwitcher = p[doubleHomeOpensSwitcherKey] ?: d.doubleHomeOpensSwitcher,
             autoOpenOnController = p[autoOpenOnControllerKey] ?: d.autoOpenOnController,
             storeApps = p[storeAppsKey] ?: d.storeApps,
         )

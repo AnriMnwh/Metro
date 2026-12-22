@@ -246,6 +246,14 @@ object PreviewGraph : AppGraph {
         override suspend fun appSizeBytes(packageName: String): Long? = null
         override suspend fun storage(): StorageInfo? = null
         override suspend fun foregroundSession() = ForegroundSession("com.example.starfall", "Starfall", 1_700_000_000_000L)
+        override suspend fun recentForegroundApps(excludingPackage: String, limit: Int) =
+            sampleApps.take(limit).mapIndexed { i, entry ->
+                app.metro.launcher.core.RecentAppRecord(
+                    packageName = entry.packageName,
+                    lastUsedMs = System.currentTimeMillis() - (i + 1) * 900_000L,
+                    label = entry.label,
+                )
+            }
     }
 
     override val notifications = object : NotificationCenter {
@@ -330,6 +338,8 @@ object PreviewGraph : AppGraph {
         override fun setLauncherResumed(resumed: Boolean) = Unit
         override val launcherRequests = MutableSharedFlow<Unit>()
         override fun requestLauncherGuide() = Unit
+        override val launcherSwitcherRequests = MutableSharedFlow<Unit>()
+        override fun requestLauncherSwitcher() = Unit
         override suspend fun canCloseApps() = true
         override suspend fun closeApp(packageName: String) = true
     }

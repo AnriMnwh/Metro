@@ -17,6 +17,7 @@ sealed interface Overlay {
     data object BackgroundBrowser : Overlay
     data object Setup : Overlay
     data object SnapPicker : Overlay
+    data object AppSwitcher : Overlay
 }
 
 /** One-shot side effect for the root to perform, then acknowledge with [NavEvent.EffectConsumed]. */

@@ -89,7 +89,10 @@ fun ColumnScope.GuideContent(host: GuideHost) {
 
     if (graph.isRp6 && prefs.isOn(Feature.RETROID_CONTROLS)) RetroidRows(host)
 
-    // The in-game page has its own side-by-side row, which pairs with the game it opened over.
+    // App switcher and side-by-side in launcher Quick settings (in-game Guide has its own top rows).
+    if (launcher && openOverlay != null) {
+        FlyoutItem(MetroIcons.Switcher, "App switcher") { openOverlay(Overlay.AppSwitcher) }
+    }
     if (launcher && openOverlay != null && prefs.isOn(Feature.SNAP) && graph.snap.support != SnapSupport.NONE) {
         FlyoutItem(MetroIcons.Snap, SIDE_BY_SIDE) { openOverlay(Overlay.SnapPicker) }
     }
